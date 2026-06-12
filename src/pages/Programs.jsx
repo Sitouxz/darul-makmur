@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Book, Clock, MapPin } from 'lucide-react';
+import { Book, Clock, MapPin, DollarSign, Calendar } from 'lucide-react';
 import { SectionHeading, Badge, Button, Input, Modal, DMPageIntro, Chip, containerStyle } from '../components/shared';
 import { PROGRAMS } from '../data';
 
@@ -61,9 +61,9 @@ function RegistrationModal({ program, onClose }) {
         <div style={{ background: 'var(--surface-tint)', borderRadius: 'var(--radius-sm)', padding: 'var(--space-4)' }}>
           <h4 style={{ margin: '0 0 var(--space-2)', fontSize: 'var(--text-base)' }}>{program.title}</h4>
           <div style={{ fontSize: 'var(--text-sm)', color: 'var(--gray-500)', display: 'flex', flexDirection: 'column', gap: 2 }}>
-            <span>📅 {program.schedule}</span>
-            <span>📍 {program.venue}</span>
-            <span>💰 {program.fee}</span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><Calendar size={13} />{program.schedule}</span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><MapPin size={13} />{program.venue}</span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><DollarSign size={13} />{program.fee}</span>
           </div>
         </div>
         {[['Name', form.name], ['Email', form.email], ['Phone', form.phone], ['Participants', form.pax]].map(([k, v]) => (
@@ -111,6 +111,8 @@ export default function Programs() {
         eyebrow="Learning & Community"
         title="Programs & Classes"
         lede="Join our religious classes, community workshops, and youth programmes. Something for every member of the family."
+        image="https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png"
+        bgPosition="right center"
       />
 
       <section style={{ padding: 'var(--space-12) 0 var(--space-16)', background: '#fff' }}>
@@ -161,8 +163,8 @@ export default function Programs() {
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-2)', fontSize: 'var(--text-xs)', color: 'var(--gray-500)' }}>
                     <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><Clock size={12} />{program.schedule}</span>
                     <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><MapPin size={12} />{program.venue}</span>
-                    <span>💰 {program.fee}</span>
-                    <span>📅 Starts {program.starts}</span>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><DollarSign size={12} />{program.fee}</span>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><Calendar size={12} />Starts {program.starts}</span>
                   </div>
 
                   <SeatMeter seats={program.seats} capacity={program.capacity} open={program.open} />

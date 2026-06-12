@@ -1,6 +1,7 @@
-import { MapPin, Clock, Users, Book, PlayCircle, Camera, Phone, ChevronRight } from 'lucide-react';
-import { SectionHeading, Badge, Button, containerStyle, DMCapacityStrip } from '../components/shared';
+import { MapPin, Clock, Users, Book, PlayCircle, Camera, Phone, ChevronRight, DollarSign, Landmark, BookOpen, Leaf } from 'lucide-react';
+import { SectionHeading, Badge, Button, containerStyle, DMCapacityStrip, IslamicStar } from '../components/shared';
 import { ANNOUNCEMENTS, PROGRAMS } from '../data';
+
 
 const PROGRAM_IMAGES = {
   p1: 'https://darulmakmur.sg/wp-content/uploads/2026/04/WEB-THUMBNAIL-1.png',
@@ -43,10 +44,10 @@ function ProgramCard({ program, onNavigate }) {
         </div>
         <h3 style={{ margin: 0, fontSize: 'var(--text-lg)', lineHeight: 1.3 }}>{program.title}</h3>
         <p style={{ color: 'var(--gray-500)', fontSize: 'var(--text-sm)', margin: 0, lineHeight: 1.5 }}>{program.excerpt}</p>
-        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--gray-500)', display: 'flex', flexDirection: 'column', gap: 3, marginTop: 4 }}>
-          <span>🕐 {program.schedule}</span>
-          <span>📍 {program.venue}</span>
-          <span>💰 {program.fee}</span>
+        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--gray-500)', display: 'flex', flexDirection: 'column', gap: 4, marginTop: 4 }}>
+          <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}><Clock size={11} />{program.schedule}</span>
+          <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}><MapPin size={11} />{program.venue}</span>
+          <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}><DollarSign size={11} />{program.fee}</span>
         </div>
         <div style={{ marginTop: 'var(--space-2)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--text-xs)', color: 'var(--gray-500)', marginBottom: 4 }}>
@@ -97,6 +98,11 @@ export default function Home({ onNavigate, capacityStatus, showCapacityStrip }) 
         <div style={{
           position: 'absolute', inset: 0,
           background: 'linear-gradient(to right, #0e2c12 0%, #0e2c12 42%, rgba(14,44,18,0.85) 60%, rgba(14,44,18,0.3) 100%)',
+        }} />
+        {/* Islamic geometric ornament — architectural texture on the right */}
+        <IslamicStar size={520} opacity={0.09} style={{
+          position: 'absolute', right: -80, top: '50%',
+          transform: 'translateY(-50%)',
         }} />
         <div style={{ ...containerStyle, position: 'relative' }}>
           <div style={{
@@ -174,7 +180,7 @@ export default function Home({ onNavigate, capacityStatus, showCapacityStrip }) 
       <section style={{ background: 'var(--surface-band)', padding: 'var(--space-16) 0' }}>
         <div style={{ ...containerStyle, display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 'var(--space-12)', alignItems: 'start' }}>
           <div>
-            <SectionHeading eyebrow="Notice Board" title="Announcements" />
+            <SectionHeading title="Announcements" />
             <p style={{ color: 'var(--gray-500)', lineHeight: 1.7 }}>
               Stay up to date with the latest news, notices, and updates from Masjid Darul Makmur.
             </p>
@@ -182,11 +188,10 @@ export default function Home({ onNavigate, capacityStatus, showCapacityStrip }) 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
             {ANNOUNCEMENTS.map(a => (
               <div key={a.id} style={{
-                background: '#fff',
+                background: 'var(--green-50)',
                 borderRadius: 'var(--radius-md)',
                 padding: 'var(--space-5)',
-                boxShadow: 'var(--shadow-xs)',
-                borderLeft: '3px solid var(--green-300)',
+                border: '1px solid var(--green-100)',
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', marginBottom: 'var(--space-2)' }}>
                   <Badge>{a.category}</Badge>
@@ -204,7 +209,7 @@ export default function Home({ onNavigate, capacityStatus, showCapacityStrip }) 
       <section style={{ background: '#fff', padding: 'var(--space-16) 0' }}>
         <div style={containerStyle}>
           <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 'var(--space-8)' }}>
-            <SectionHeading eyebrow="Learning & Community" title="Upcoming Programs" />
+            <SectionHeading title="Upcoming Programs" />
             <Button variant="ghost" onClick={() => onNavigate('programs')}>
               View all & register <ChevronRight size={14} />
             </Button>
@@ -220,12 +225,12 @@ export default function Home({ onNavigate, capacityStatus, showCapacityStrip }) 
       {/* About band */}
       <section style={{ background: 'var(--surface-band)', padding: 'var(--space-16) 0' }}>
         <div style={containerStyle}>
-          <SectionHeading eyebrow="Our Masjid" title="About Darul Makmur" align="center" />
+          <SectionHeading title="About Darul Makmur" align="center" />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 'var(--space-6)' }}>
             {[
-              { icon: '🕌', title: 'About the Mosque', body: 'Established in 1988, Masjid Darul Makmur has served as a spiritual home and community hub for Yishun and the greater north of Singapore for over 35 years.' },
-              { icon: '📚', title: 'Religious Services', body: 'From daily prayers to Friday Khutbah, nikah ceremonies, funeral rites, and religious counselling — we are here for you at every stage of life.' },
-              { icon: '🌱', title: 'Kindergarten', body: 'Our Madrasah Al-Irsyad kindergarten offers quality Islamic early childhood education, nurturing young minds with faith and knowledge.' },
+              { Icon: Landmark, title: 'About the Mosque', body: 'Established in 1988, Masjid Darul Makmur has served as a spiritual home and community hub for Yishun and the greater north of Singapore for over 35 years.' },
+              { Icon: BookOpen, title: 'Religious Services', body: 'From daily prayers to Friday Khutbah, nikah ceremonies, funeral rites, and religious counselling — we are here for you at every stage of life.' },
+              { Icon: Leaf, title: 'Kindergarten', body: 'Our Madrasah Al-Irsyad kindergarten offers quality Islamic early childhood education, nurturing young minds with faith and knowledge.' },
             ].map(card => (
               <div key={card.title} style={{
                 background: '#fff',
@@ -233,7 +238,9 @@ export default function Home({ onNavigate, capacityStatus, showCapacityStrip }) 
                 padding: 'var(--space-8)',
                 boxShadow: 'var(--shadow-sm)',
               }}>
-                <div style={{ fontSize: 32, marginBottom: 'var(--space-4)' }}>{card.icon}</div>
+                <div style={{ marginBottom: 'var(--space-4)', color: 'var(--green-600)' }}>
+                  <card.Icon size={32} strokeWidth={1.5} />
+                </div>
                 <h3 style={{ fontSize: 'var(--text-xl)', marginBottom: 'var(--space-3)' }}>{card.title}</h3>
                 <p style={{ margin: 0, color: 'var(--gray-500)', lineHeight: 1.7 }}>{card.body}</p>
               </div>
@@ -256,6 +263,10 @@ export default function Home({ onNavigate, capacityStatus, showCapacityStrip }) 
           position: 'absolute', inset: 0,
           background: 'linear-gradient(to right, #0e2c12 0%, #0e2c12 40%, rgba(14,44,18,0.75) 62%, rgba(14,44,18,0.2) 100%)',
         }} />
+        <IslamicStar size={420} opacity={0.07} style={{
+          position: 'absolute', left: '42%', top: '50%',
+          transform: 'translateY(-50%)',
+        }} />
         <div style={{ ...containerStyle, position: 'relative', zIndex: 1, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <p style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontSize: 'clamp(22px, 3vw, var(--text-3xl))', color: '#fff', maxWidth: 500, lineHeight: 1.35, margin: '0 0 var(--space-4)' }}>
             "The mosque is the heart of the Muslim community."
@@ -267,13 +278,17 @@ export default function Home({ onNavigate, capacityStatus, showCapacityStrip }) 
       </section>
 
       {/* Donate CTA */}
-      <section style={{ background: 'var(--green-600)', padding: 'var(--space-16) 0' }}>
-        <div style={{ ...containerStyle, textAlign: 'center' }}>
-          <div style={{
-            fontSize: 'var(--text-xs)', fontFamily: 'var(--font-ui)', fontWeight: 'var(--weight-bold)',
-            letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--green-300)',
-            marginBottom: 'var(--space-4)',
-          }}>Support Our Mosque</div>
+      <section style={{ background: 'var(--green-600)', padding: 'var(--space-16) 0', position: 'relative', overflow: 'hidden' }}>
+        {/* Islamic geometric flanking ornaments */}
+        <IslamicStar size={340} opacity={0.1} style={{
+          position: 'absolute', left: -60, top: '50%',
+          transform: 'translateY(-50%)',
+        }} />
+        <IslamicStar size={240} opacity={0.08} style={{
+          position: 'absolute', right: -30, top: '50%',
+          transform: 'translateY(-50%)',
+        }} />
+        <div style={{ ...containerStyle, textAlign: 'center', position: 'relative' }}>
           <h2 style={{ color: '#fff', marginBottom: 'var(--space-4)' }}>Every Contribution Keeps Our Doors Open</h2>
           <p style={{ color: 'var(--green-200)', maxWidth: 480, margin: '0 auto var(--space-8)', lineHeight: 1.7 }}>
             Your donations fund daily operations, community programmes, and the ongoing upkeep of our mosque. Every ringgit makes a difference.

@@ -163,6 +163,8 @@ export default function Booking() {
         eyebrow="Spaces for the Community"
         title="Facility Booking"
         lede="Our spaces are available for community events, religious gatherings, and educational activities. Book online and we'll confirm within 2 working days."
+        image="https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png"
+        bgPosition="right 40%"
       />
 
       <section style={{ padding: 'var(--space-12) 0 var(--space-16)', background: '#fff' }}>

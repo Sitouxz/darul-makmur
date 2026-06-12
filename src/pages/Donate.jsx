@@ -101,7 +101,7 @@ export default function Donate() {
 
   if (submitted) return (
     <div>
-      <DMPageIntro eyebrow="Thank You" title="JazakAllahu Khairan" lede="Your donation has been received. May Allah accept your generosity." />
+      <DMPageIntro eyebrow="Thank You" title="JazakAllahu Khairan" lede="Your donation has been received. May Allah accept your generosity." image="https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png" bgPosition="center 35%" />
       <section style={{ padding: 'var(--space-16) 0', background: '#fff' }}>
         <div style={{ ...containerStyle, maxWidth: 480, textAlign: 'center' }}>
           <CheckCircle size={64} color="var(--green-500)" style={{ margin: '0 auto var(--space-6)' }} />
@@ -123,6 +123,8 @@ export default function Donate() {
         eyebrow="Give Generously"
         title="Donate to Darul Makmur"
         lede="Your contributions keep our mosque thriving and our community supported. Every donation, large or small, is deeply appreciated."
+        image="https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png"
+        bgPosition="right 30%"
       />
 
       <section style={{ padding: 'var(--space-12) 0 var(--space-16)', background: '#fff' }}>

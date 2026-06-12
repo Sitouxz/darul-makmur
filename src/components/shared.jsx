@@ -1,5 +1,35 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { Menu, X, Phone, Mail } from 'lucide-react';
 import { PRAYER_TIMES, MOSQUE_INFO } from '../data';
+
+/* ---- Islamic geometric ornament (khatam construction) ---- */
+export function IslamicStar({ size = 300, color = '#fff', opacity = 0.07, style: extraStyle = {} }) {
+  const c = size / 2;
+  const R = size * 0.433;
+  const r = size * 0.331;
+  const rc = size * 0.073;
+  const sq1 = [0, 90, 180, 270].map(deg => { const a = deg * Math.PI / 180; return `${c + R * Math.cos(a)},${c + R * Math.sin(a)}`; }).join(' ');
+  const sq2 = [45, 135, 225, 315].map(deg => { const a = deg * Math.PI / 180; return `${c + R * Math.cos(a)},${c + R * Math.sin(a)}`; }).join(' ');
+  const oct = [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].map(deg => { const a = deg * Math.PI / 180; return `${c + r * Math.cos(a)},${c + r * Math.sin(a)}`; }).join(' ');
+  const spokes = [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].map(deg => {
+    const a = deg * Math.PI / 180;
+    return <line key={deg} x1={c} y1={c} x2={c + r * Math.cos(a)} y2={c + r * Math.sin(a)} stroke={color} strokeWidth={size * 0.004} />;
+  });
+  return (
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true"
+      style={{ pointerEvents: 'none', opacity, display: 'block', ...extraStyle }} xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke={color} strokeWidth={size * 0.004}>
+        <circle cx={c} cy={c} r={R} />
+        <polygon points={sq1} />
+        <polygon points={sq2} />
+        <polygon points={oct} />
+        <circle cx={c} cy={c} r={r} />
+        {spokes}
+        <circle cx={c} cy={c} r={rc} />
+      </g>
+    </svg>
+  );
+}
 
 /* ---- Layout helpers ---- */
 export const containerStyle = {
@@ -62,7 +92,7 @@ export function PrayerTimesBar() {
         <div style={{ display: 'flex', gap: 'var(--space-6)', marginLeft: 'auto', flexWrap: 'wrap' }}>
           {PRAYER_TIMES.map(p => (
             <span key={p.name} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
-              <span style={{ color: 'var(--green-300)', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase' }}>{p.name}</span>
+              <span style={{ color: 'var(--green-300)', fontSize: 'var(--text-2xs)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>{p.name}</span>
               <span style={{ fontWeight: 'var(--weight-semibold)', fontSize: 'var(--text-sm)' }}>{p.time}</span>
             </span>
           ))}
@@ -84,6 +114,28 @@ const NAV = [
 
 export function DMHeader({ active, onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
+
+  useEffect(() => {
+    const onResize = () => {
+      const mobile = window.innerWidth < 768;
+      setIsMobile(mobile);
+      if (!mobile) setMenuOpen(false);
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = (e) => {
+      if (!e.target.closest('[data-mobile-nav]')) setMenuOpen(false);
+    };
+    document.addEventListener('click', close);
+    return () => document.removeEventListener('click', close);
+  }, [menuOpen]);
+
+  const handleNav = (key) => { onNavigate(key); setMenuOpen(false); };
 
   return (
     <header style={{
@@ -93,13 +145,14 @@ export function DMHeader({ active, onNavigate }) {
       background: '#fff',
       borderBottom: '1px solid var(--gray-100)',
       boxShadow: 'var(--shadow-sm)',
-    }}>
+    }} data-mobile-nav>
       <PrayerTimesBar />
       <div style={{ ...containerStyle, height: 'var(--header-h)', display: 'flex', alignItems: 'center', gap: 'var(--space-8)' }}>
         {/* Logo */}
         <button
-          onClick={() => onNavigate('home')}
-          style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 'var(--space-2)', textDecoration: 'none' }}
+          onClick={() => handleNav('home')}
+          aria-label="Go to homepage"
+          style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}
         >
           <img
             src="https://darulmakmur.sg/wp-content/uploads/2025/04/cropped-logo-MDM-new.png"
@@ -113,50 +166,115 @@ export function DMHeader({ active, onNavigate }) {
         </button>
 
         {/* Desktop nav */}
-        <nav style={{ display: 'flex', gap: 'var(--space-1)', marginLeft: 'auto', alignItems: 'center' }}>
+        {!isMobile && (
+          <nav style={{ display: 'flex', gap: 'var(--space-1)', marginLeft: 'auto', alignItems: 'center' }}>
+            {NAV.map(n => (
+              <button
+                key={n.key}
+                onClick={() => handleNav(n.key)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  padding: '6px var(--space-3)',
+                  fontSize: 'var(--text-sm)',
+                  fontFamily: 'var(--font-ui)',
+                  fontWeight: active === n.key ? 'var(--weight-semibold)' : 'var(--weight-regular)',
+                  color: active === n.key ? 'var(--green-600)' : 'var(--gray-600)',
+                  borderRadius: 'var(--radius-sm)',
+                  cursor: 'pointer',
+                  transition: 'color var(--dur-fast)',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {n.label}
+              </button>
+            ))}
+            <button
+              onClick={() => handleNav('donate')}
+              style={{
+                marginLeft: 'var(--space-4)',
+                background: 'var(--green-600)',
+                color: '#fff',
+                border: 'none',
+                borderRadius: 'var(--radius-sm)',
+                padding: '8px 20px',
+                fontSize: 'var(--text-sm)',
+                fontFamily: 'var(--font-ui)',
+                fontWeight: 'var(--weight-semibold)',
+                cursor: 'pointer',
+                transition: 'background var(--dur-fast)',
+              }}
+              onMouseEnter={e => e.currentTarget.style.background = 'var(--green-700)'}
+              onMouseLeave={e => e.currentTarget.style.background = 'var(--green-600)'}
+            >
+              Donate
+            </button>
+          </nav>
+        )}
+
+        {/* Mobile hamburger */}
+        {isMobile && (
+          <button
+            onClick={e => { e.stopPropagation(); setMenuOpen(m => !m); }}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            style={{
+              marginLeft: 'auto', background: 'none', border: '1px solid var(--gray-200)',
+              borderRadius: 'var(--radius-sm)', padding: 8, cursor: 'pointer',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              minWidth: 44, minHeight: 44, color: 'var(--ink)',
+            }}
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        )}
+      </div>
+
+      {/* Mobile menu drawer */}
+      {isMobile && menuOpen && (
+        <nav style={{
+          position: 'absolute', left: 0, right: 0,
+          background: '#fff',
+          borderBottom: '1px solid var(--gray-100)',
+          boxShadow: 'var(--shadow-md)',
+        }}>
           {NAV.map(n => (
             <button
               key={n.key}
-              onClick={() => onNavigate(n.key)}
+              onClick={() => handleNav(n.key)}
               style={{
-                background: 'none',
+                display: 'block', width: '100%',
+                background: active === n.key ? 'var(--green-50)' : 'transparent',
                 border: 'none',
-                padding: '6px var(--space-3)',
-                fontSize: 'var(--text-sm)',
+                borderBottom: '1px solid var(--gray-50)',
+                padding: 'var(--space-4) var(--space-6)',
+                textAlign: 'left',
+                fontSize: 'var(--text-base)',
                 fontFamily: 'var(--font-ui)',
                 fontWeight: active === n.key ? 'var(--weight-semibold)' : 'var(--weight-regular)',
-                color: active === n.key ? 'var(--green-600)' : 'var(--gray-600)',
-                borderRadius: 'var(--radius-sm)',
+                color: active === n.key ? 'var(--green-600)' : 'var(--ink)',
                 cursor: 'pointer',
-                transition: 'color var(--dur-fast)',
-                whiteSpace: 'nowrap',
               }}
             >
               {n.label}
             </button>
           ))}
-          <button
-            onClick={() => onNavigate('donate')}
-            style={{
-              marginLeft: 'var(--space-4)',
-              background: 'var(--green-600)',
-              color: '#fff',
-              border: 'none',
-              borderRadius: 'var(--radius-sm)',
-              padding: '8px 20px',
-              fontSize: 'var(--text-sm)',
-              fontFamily: 'var(--font-ui)',
-              fontWeight: 'var(--weight-semibold)',
-              cursor: 'pointer',
-              transition: 'background var(--dur-fast)',
-            }}
-            onMouseEnter={e => e.target.style.background = 'var(--green-700)'}
-            onMouseLeave={e => e.target.style.background = 'var(--green-600)'}
-          >
-            Donate
-          </button>
+          <div style={{ padding: 'var(--space-4) var(--space-6)' }}>
+            <button
+              onClick={() => handleNav('donate')}
+              style={{
+                width: '100%', background: 'var(--green-600)', color: '#fff',
+                border: 'none', borderRadius: 'var(--radius-sm)',
+                padding: 'var(--space-3)', fontSize: 'var(--text-base)',
+                fontFamily: 'var(--font-ui)', fontWeight: 'var(--weight-semibold)',
+                cursor: 'pointer',
+              }}
+            >
+              Donate
+            </button>
+          </div>
         </nav>
-      </div>
+      )}
     </header>
   );
 }
@@ -191,14 +309,21 @@ export function DMCapacityStrip({ status, onNavigate }) {
 }
 
 /* ---- Page Intro Band ---- */
-export function DMPageIntro({ eyebrow, title, lede, children }) {
+export function DMPageIntro({ eyebrow, title, lede, children, image, bgPosition = 'center 40%' }) {
   return (
     <section style={{
       background: 'var(--surface-deep)',
       color: '#fff',
       padding: 'var(--space-16) 0 var(--space-12)',
+      position: 'relative',
+      overflow: 'hidden',
     }}>
-      <div style={containerStyle}>
+      {image && <>
+        <div style={{ position: 'absolute', inset: 0, backgroundImage: `url(${image})`, backgroundSize: 'cover', backgroundPosition: bgPosition, backgroundRepeat: 'no-repeat' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(14,44,18,0.98) 0%, rgba(14,44,18,0.97) 42%, rgba(14,44,18,0.78) 62%, rgba(14,44,18,0.48) 100%)' }} />
+      </>}
+      <IslamicStar size={280} opacity={0.07} style={{ position: 'absolute', right: -20, top: '50%', transform: 'translateY(-50%)' }} />
+      <div style={{ ...containerStyle, position: 'relative' }}>
         {eyebrow && (
           <div style={{
             fontSize: 'var(--text-xs)',
@@ -528,11 +653,11 @@ export function DMFooter({ onNavigate }) {
           <p style={{ color: 'var(--green-100)', fontSize: 'var(--text-sm)', lineHeight: 1.7, margin: '0 0 var(--space-2)' }}>
             950 Yishun Ave 2<br />Singapore 769099
           </p>
-          <p style={{ color: 'var(--green-200)', fontSize: 'var(--text-sm)', margin: '0 0 var(--space-1)' }}>
-            📞 +65 6752 1402
+          <p style={{ color: 'var(--green-200)', fontSize: 'var(--text-sm)', margin: '0 0 var(--space-1)', display: 'flex', alignItems: 'center', gap: 6 }}>
+            <Phone size={13} /> +65 6752 1402
           </p>
-          <p style={{ color: 'var(--green-200)', fontSize: 'var(--text-sm)', margin: 0 }}>
-            ✉ corporate@darulmakmur.mosque.sg
+          <p style={{ color: 'var(--green-200)', fontSize: 'var(--text-sm)', margin: 0, display: 'flex', alignItems: 'center', gap: 6 }}>
+            <Mail size={13} /> corporate@darulmakmur.mosque.sg
           </p>
         </div>
 

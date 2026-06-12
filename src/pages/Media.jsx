@@ -118,6 +118,8 @@ export default function Media() {
         eyebrow="Stay Connected"
         title="Watch & Visit"
         lede="Catch our live Friday khutbah, browse recorded lectures, or take a virtual tour of Masjid Darul Makmur."
+        image="https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png"
+        bgPosition="right 30%"
       />
 
       <section style={{ padding: 'var(--space-12) 0 var(--space-16)', background: '#fff' }}>

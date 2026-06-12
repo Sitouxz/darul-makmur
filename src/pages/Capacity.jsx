@@ -12,6 +12,8 @@ export default function Capacity({ status = 'filling' }) {
         eyebrow="Live Status"
         title="Mosque Capacity"
         lede="Real-time guidance on space availability to help you plan your visit."
+        image="https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png"
+        bgPosition="center 40%"
       >
         <div style={{
           display: 'inline-flex',

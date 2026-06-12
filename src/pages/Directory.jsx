@@ -62,6 +62,8 @@ export default function Directory() {
         eyebrow="Around the Mosque"
         title="Local Directory"
         lede="Discover halal eateries and places of interest near Masjid Darul Makmur."
+        image="https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png"
+        bgPosition="center 50%"
       />
 
       <section style={{ padding: 'var(--space-12) 0 var(--space-16)', background: '#fff' }}>

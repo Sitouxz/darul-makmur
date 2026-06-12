@@ -178,6 +178,8 @@ export default function Ustaz() {
         eyebrow="Seek Knowledge"
         title="Ask an Ustaz"
         lede="Have a question about Islam, family matters, or religious obligations? Our qualified asatizah are here to help."
+        image="https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png"
+        bgPosition="center 30%"
       />
 
       <section style={{ padding: 'var(--space-12) 0 var(--space-16)', background: '#fff' }}>
