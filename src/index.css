@@ -1,0 +1,158 @@
+/* ============================================================
+   Darul Makmur Design Tokens + Base
+   ============================================================ */
+
+/* --- Colors --- */
+:root {
+  --green-50: #f1f9f3;
+  --green-100: #ddf0e2;
+  --green-200: #bce3c6;
+  --green-300: #7cc68d;
+  --green-400: #4fa566;
+  --green-500: #2f7d44;
+  --green-600: #1b5122;
+  --green-700: #143d19;
+  --green-800: #0e2c12;
+  --sky-300: #2ea3f2;
+  --sky-500: #1378c0;
+  --gold-100: #faf1d6;
+  --gold-300: #e0b341;
+  --gray-50: #f9f9f9;
+  --gray-100: #f0f0f0;
+  --gray-200: #e0e0e0;
+  --gray-300: #cccccc;
+  --gray-400: #999999;
+  --gray-500: #666666;
+  --gray-600: #444444;
+  --ink: #222722;
+  --paper: #fbfcfb;
+  --sand-50: #f5f4f0;
+  --white: #ffffff;
+  --danger: #c0392b;
+
+  --color-primary: var(--green-300);
+  --color-primary-strong: var(--green-600);
+  --color-link: var(--sky-300);
+  --color-link-hover: var(--sky-500);
+  --surface-deep: var(--green-600);
+  --surface-page: var(--white);
+  --surface-band: var(--sand-50);
+  --surface-tint: var(--green-50);
+  --text-heading: var(--ink);
+  --text-body: var(--gray-500);
+  --focus-ring: var(--sky-300);
+
+  /* --- Typography --- */
+  --font-serif: 'Cardo', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Open Sans', Helvetica, Arial, system-ui, sans-serif;
+  --font-heading: var(--font-serif);
+  --font-body: var(--font-sans);
+  --font-ui: var(--font-sans);
+
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 26px;
+  --text-3xl: 32px;
+  --text-4xl: 40px;
+  --text-5xl: 52px;
+  --text-6xl: 64px;
+
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.8;
+
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-label: 0.12em;
+
+  /* --- Spacing --- */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  --border-width: 1px;
+  --border-width-thick: 2px;
+
+  --shadow-xs: 0 1px 2px rgba(20, 61, 25, 0.06);
+  --shadow-sm: 0 1px 3px rgba(20, 61, 25, 0.08), 0 1px 2px rgba(20, 61, 25, 0.06);
+  --shadow-md: 0 4px 14px rgba(20, 61, 25, 0.10);
+  --shadow-lg: 0 12px 34px rgba(20, 61, 25, 0.14);
+  --shadow-focus: 0 0 0 3px rgba(46, 163, 242, 0.35);
+
+  --container: 1180px;
+  --container-narrow: 760px;
+  --header-h: 84px;
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+}
+
+/* --- Base Reset --- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--text-body);
+  background: var(--surface-page);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-heading);
+  color: var(--text-heading);
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-bold);
+  margin: 0 0 var(--space-4);
+}
+h1 { font-size: var(--text-5xl); }
+h2 { font-size: var(--text-3xl); }
+h3 { font-size: var(--text-2xl); }
+h4 { font-size: var(--text-xl); }
+
+p { margin: 0 0 var(--space-4); }
+
+a {
+  color: var(--color-link);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+a:hover { color: var(--color-link-hover); }
+
+::selection { background: var(--green-100); color: var(--green-700); }
+
+img { max-width: 100%; display: block; }
+
+button { cursor: pointer; }
