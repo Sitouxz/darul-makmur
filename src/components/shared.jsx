@@ -110,6 +110,7 @@ const NAV = [
   { key: 'directory', label: 'Directory' },
   { key: 'ustaz', label: 'Ask an Ustaz' },
   { key: 'media', label: 'Watch & Visit' },
+  { key: 'volunteer', label: 'Volunteer' },
 ];
 
 export function DMHeader({ active, onNavigate }) {
@@ -155,7 +156,7 @@ export function DMHeader({ active, onNavigate }) {
           style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}
         >
           <img
-            src="https://darulmakmur.sg/wp-content/uploads/2025/04/cropped-logo-MDM-new.png"
+            src="/logo.png"
             alt="Masjid Darul Makmur"
             style={{ width: 48, height: 48, objectFit: 'contain' }}
           />
@@ -635,7 +636,7 @@ export function DMFooter({ onNavigate }) {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', marginBottom: 'var(--space-4)' }}>
             <div style={{ width: 52, height: 52, background: '#fff', borderRadius: 'var(--radius-sm)', padding: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <img src="https://darulmakmur.sg/wp-content/uploads/2025/04/cropped-logo-MDM-new.png" alt="" style={{ width: 44, height: 44, objectFit: 'contain' }} />
+              <img src="/logo.png" alt="" style={{ width: 44, height: 44, objectFit: 'contain' }} />
             </div>
             <div>
               <div style={{ fontFamily: 'var(--font-serif)', fontWeight: 700, fontSize: 'var(--text-base)', color: '#fff' }}>Darul Makmur</div>
@@ -670,6 +671,7 @@ export function DMFooter({ onNavigate }) {
             ['Halal Directory', 'directory'],
             ['Ask an Ustaz', 'ustaz'],
             ['Watch Live', 'media'],
+            ['Volunteer With Us', 'volunteer'],
             ['Donate / Zakat', 'donate'],
           ].map(([label, key]) => (
             <button

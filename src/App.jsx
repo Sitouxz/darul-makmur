@@ -1,3 +1,4 @@
+import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 import { DMHeader, DMFooter, DMCapacityStrip } from './components/shared';
 import Home from './pages/Home';
@@ -8,43 +9,73 @@ import Ustaz from './pages/Ustaz';
 import Media from './pages/Media';
 import Capacity from './pages/Capacity';
 import Donate from './pages/Donate';
+import Volunteer from './pages/Volunteer';
 
-const PAGES = {
-  home: Home,
-  programs: Programs,
-  booking: Booking,
-  directory: Directory,
-  ustaz: Ustaz,
-  media: Media,
-  capacity: Capacity,
-  donate: Donate,
+const ROUTES = [
+  { path: '/', element: Home },
+  { path: '/programs', element: Programs },
+  { path: '/booking', element: Booking },
+  { path: '/directory', element: Directory },
+  { path: '/ustaz', element: Ustaz },
+  { path: '/media', element: Media },
+  { path: '/capacity', element: Capacity },
+  { path: '/donate', element: Donate },
+  { path: '/volunteer', element: Volunteer },
+];
+
+const PAGE_TO_PATH = {
+  home: '/',
+  programs: '/programs',
+  booking: '/booking',
+  directory: '/directory',
+  ustaz: '/ustaz',
+  media: '/media',
+  capacity: '/capacity',
+  donate: '/donate',
+  volunteer: '/volunteer',
 };
 
-export default function App() {
-  const [page, setPage] = useState('home');
+function AppShell() {
+  const navigate = useNavigate();
+  const location = useLocation();
   const [capacityStatus] = useState('filling');
   const [showCapacityStrip] = useState(true);
 
-  const navigate = (p) => {
-    setPage(p);
+  const goTo = (key) => {
+    const path = PAGE_TO_PATH[key] ?? `/${key}`;
+    navigate(path);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const PageComponent = PAGES[page] || Home;
+  const activeKey = Object.entries(PAGE_TO_PATH).find(([, p]) => p === location.pathname)?.[0] ?? 'home';
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <DMHeader active={page} onNavigate={navigate} />
-      {showCapacityStrip && <DMCapacityStrip status={capacityStatus} onNavigate={navigate} />}
+      <DMHeader active={activeKey} onNavigate={goTo} />
+      {showCapacityStrip && <DMCapacityStrip status={capacityStatus} onNavigate={goTo} />}
       <main style={{ flex: 1 }}>
-        <PageComponent
-          onNavigate={navigate}
-          capacityStatus={capacityStatus}
-          showCapacityStrip={showCapacityStrip}
-          status={capacityStatus}
-        />
+        <Routes>
+          {ROUTES.map(({ path, element: El }) => (
+            <Route
+              key={path}
+              path={path}
+              element={
+                <El
+                  onNavigate={goTo}
+                  capacityStatus={capacityStatus}
+                  showCapacityStrip={showCapacityStrip}
+                  status={capacityStatus}
+                />
+              }
+            />
+          ))}
+        </Routes>
       </main>
-      <DMFooter onNavigate={navigate} />
+      <DMFooter onNavigate={goTo} />
     </div>
   );
+}
+
+export default function App() {
+  return <AppShell />;
 }
