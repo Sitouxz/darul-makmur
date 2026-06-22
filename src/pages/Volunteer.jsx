@@ -223,8 +223,8 @@ export default function Volunteer() {
               }}>
                 <Icon size={22} color="var(--gold-300)" style={{ margin: '0 auto var(--space-3)' }} />
                 <div style={{
-                  fontSize: 'var(--text-4xl)', fontFamily: 'var(--font-serif)',
-                  fontWeight: 700, color: '#fff', lineHeight: 1,
+                  fontSize: 'var(--text-4xl)', fontFamily: 'var(--font-display)',
+                  fontWeight: 900, color: '#fff', lineHeight: 1, letterSpacing: '-0.03em',
                 }}>{value}</div>
                 <div style={{
                   fontSize: 'var(--text-2xs)', color: 'var(--green-300)',

@@ -72,7 +72,7 @@ export default function Capacity({ status = 'filling' }) {
                       {area.label}
                     </span>
                   </div>
-                  <div style={{ fontSize: 'var(--text-5xl)', fontFamily: 'var(--font-serif)', fontWeight: 700, color: 'var(--ink)', lineHeight: 1, marginBottom: 'var(--space-1)' }}>
+                  <div style={{ fontSize: 'var(--text-5xl)', fontFamily: 'var(--font-display)', fontWeight: 900, color: 'var(--ink)', lineHeight: 1, marginBottom: 'var(--space-1)', letterSpacing: '-0.03em' }}>
                     {current.toLocaleString()}
                   </div>
                   <div style={{ fontSize: 'var(--text-sm)', color: 'var(--gray-400)', marginBottom: 'var(--space-4)' }}>

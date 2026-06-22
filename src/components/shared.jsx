@@ -161,7 +161,7 @@ export function DMHeader({ active, onNavigate }) {
             style={{ width: 48, height: 48, objectFit: 'contain' }}
           />
           <div style={{ textAlign: 'left' }}>
-            <div style={{ fontFamily: 'var(--font-serif)', fontWeight: 700, fontSize: 'var(--text-base)', color: 'var(--ink)', lineHeight: 1.2 }}>Darul Makmur</div>
+            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'var(--text-base)', color: 'var(--ink)', lineHeight: 1.2, letterSpacing: '-0.02em' }}>Darul Makmur</div>
             <div style={{ fontSize: 'var(--text-xs)', color: 'var(--gray-500)', letterSpacing: '0.04em' }}>Masjid • Yishun</div>
           </div>
         </button>
@@ -639,8 +639,8 @@ export function DMFooter({ onNavigate }) {
               <img src="/logo.png" alt="" style={{ width: 44, height: 44, objectFit: 'contain' }} />
             </div>
             <div>
-              <div style={{ fontFamily: 'var(--font-serif)', fontWeight: 700, fontSize: 'var(--text-base)', color: '#fff' }}>Darul Makmur</div>
-              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--green-300)' }}>A Mosque Without Borders</div>
+              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'var(--text-base)', color: '#fff', letterSpacing: '-0.02em' }}>Darul Makmur</div>
+              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--gold-300)', letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 500 }}>A Home for Spiritual Growth</div>
             </div>
           </div>
           <p style={{ color: 'var(--green-200)', fontSize: 'var(--text-sm)', lineHeight: 'var(--leading-relaxed)', marginBottom: 0 }}>

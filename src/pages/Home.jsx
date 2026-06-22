@@ -122,12 +122,14 @@ export default function Home({ onNavigate, capacityStatus, showCapacityStrip }) 
             lineHeight: 1.1,
           }}>Masjid Darul Makmur</h1>
           <p style={{
-            fontFamily: 'var(--font-serif)',
-            fontStyle: 'italic',
-            fontSize: 'var(--text-xl)',
-            color: 'var(--green-200)',
+            fontFamily: 'var(--font-ui)',
+            fontWeight: 500,
+            fontSize: 'var(--text-base)',
+            color: 'var(--gold-300)',
             marginBottom: 'var(--space-8)',
-          }}>A Mosque Without Borders</p>
+            letterSpacing: '0.08em',
+            textTransform: 'uppercase',
+          }}>A Home for Spiritual Growth</p>
           <div style={{ display: 'flex', gap: 'var(--space-3)', flexWrap: 'wrap' }}>
             <Button variant="white" size="lg" onClick={() => onNavigate('programs')}>
               View Programs
@@ -268,7 +270,7 @@ export default function Home({ onNavigate, capacityStatus, showCapacityStrip }) 
           transform: 'translateY(-50%)',
         }} />
         <div style={{ ...containerStyle, position: 'relative', zIndex: 1, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-          <p style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontSize: 'clamp(22px, 3vw, var(--text-3xl))', color: '#fff', maxWidth: 500, lineHeight: 1.35, margin: '0 0 var(--space-4)' }}>
+          <p style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: 'clamp(22px, 3vw, var(--text-3xl))', color: '#fff', maxWidth: 500, lineHeight: 1.2, margin: '0 0 var(--space-4)', letterSpacing: '-0.02em' }}>
             "The mosque is the heart of the Muslim community."
           </p>
           <p style={{ color: 'var(--green-200)', fontSize: 'var(--text-sm)', display: 'flex', alignItems: 'center', gap: 6 }}>
