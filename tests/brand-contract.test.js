@@ -33,6 +33,15 @@ describe('Darul Makmur brand contract', () => {
     expect(indexCss).toContain('--weight-bold: 700;');
   });
 
+  it('keeps temporary dark-band and full-capacity pairings readable', () => {
+    expect(indexCss).toContain('--green-200: var(--brand-cream);');
+    expect(indexCss).toContain('--green-300: var(--brand-sand);');
+    expect(indexCss).toContain('--danger: var(--brand-charcoal);');
+    expect(sharedComponents).toContain("dot: 'var(--brand-yellow)'");
+    expect(sharedComponents).toContain("bg: 'var(--brand-charcoal)'");
+    expect(sharedComponents).toContain("text: 'var(--brand-paper)'");
+  });
+
   it('rejects extra-bold CSS and JSX font weights in production source', () => {
     const cssWeights = productionSource.match(/font-weight\s*:\s*['"]?(?:800|900)['"]?(?=\s*[,;}])/g) ?? [];
     const jsxWeights = productionSource.match(/fontWeight\s*:\s*['"]?(?:800|900)['"]?(?=\s*[,;}])/g) ?? [];

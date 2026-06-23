@@ -1,59 +1,43 @@
 /* ============================================================
-   Darul Makmur Design Tokens + Base
+   Darul Makmur brand foundation
    ============================================================ */
 
-/* --- Colors --- */
 :root {
-  /* Brand primaries — Darul Makmur palette */
-  --green-50: #eef5f0;
-  --green-100: #d0e5d8;
-  --green-200: #9dc9b0;
-  --green-300: #5a9e7a;
-  --green-400: #2e7a52;
-  --green-500: #1f5c3a;
-  --green-600: #1a4a2e;  /* primary brand green — deep hunter green */
-  --green-700: #143824;
-  --green-800: #0e2618;
-  --sky-300: #2ea3f2;
-  --sky-500: #1378c0;
-  --gold-100: #fef6d6;
-  --gold-300: #f2bc18;  /* brand mustard — vivid warm yellow */
-  --gold-400: #d9a610;
-  --amber: #f2bc18;
-  --cream-50: #f7f1e3;  /* warm cream — brand background */
-  --cream-100: #ede0c4;
-  --gray-50: #f9f9f9;
-  --gray-100: #f0f0f0;
-  --gray-200: #e0e0e0;
-  --gray-300: #cccccc;
-  --gray-400: #999999;
-  --gray-500: #666666;
-  --gray-600: #444444;
-  --ink: #1a1a1a;
-  --paper: #ffffff;
-  --sand-50: #f7f1e3;
-  --white: #ffffff;
-  --danger: #c0392b;
+  /* Approved palette */
+  --brand-teal: #145957;
+  --brand-yellow: #FEB616;
+  --brand-sand: #DCC6AC;
+  --brand-cream: #F6ECD1;
+  --brand-charcoal: #5B595A;
+  --brand-paper: #FFFFFF;
 
-  --color-primary: var(--green-400);
-  --color-primary-strong: var(--green-600);
-  --color-link: var(--sky-300);
-  --color-link-hover: var(--sky-500);
-  --surface-deep: var(--green-600);
-  --surface-page: var(--paper);
-  --surface-band: var(--cream-50);
-  --surface-tint: var(--green-50);
-  --text-heading: var(--ink);
-  --text-body: var(--gray-500);
-  --focus-ring: var(--sky-300);
+  /* Semantic colour roles */
+  --color-primary: var(--brand-teal);
+  --color-primary-strong: var(--brand-teal);
+  --color-action: var(--brand-teal);
+  --color-link: var(--brand-teal);
+  --color-link-hover: var(--brand-charcoal);
+  --surface-deep: var(--brand-teal);
+  --surface-page: var(--brand-paper);
+  --surface-band: var(--brand-cream);
+  --surface-tint: var(--brand-sand);
+  --text-heading: var(--brand-teal);
+  --text-body: var(--brand-charcoal);
+  --border-color: var(--brand-charcoal);
+  --focus-ring: var(--brand-yellow);
 
-  /* --- Typography --- */
-  --font-display: 'Montserrat', Helvetica, Arial, system-ui, sans-serif;
-  --font-sans: 'Montserrat', Helvetica, Arial, system-ui, sans-serif;
-  --font-serif: 'Montserrat', Helvetica, Arial, system-ui, sans-serif;
+  /* Montserrat is the sole typeface across display, UI, and body text. */
+  --font-display: 'Montserrat', sans-serif;
+  --font-sans: 'Montserrat', sans-serif;
+  --font-serif: 'Montserrat', sans-serif;
   --font-heading: var(--font-display);
   --font-body: var(--font-sans);
   --font-ui: var(--font-sans);
+
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
 
   --text-2xs: 11px;
   --text-xs: 12px;
@@ -67,10 +51,6 @@
   --text-5xl: 52px;
   --text-6xl: 64px;
 
-  --weight-regular: 400;
-  --weight-semibold: 600;
-  --weight-bold: 700;
-
   --leading-tight: 1.15;
   --leading-snug: 1.3;
   --leading-normal: 1.6;
@@ -81,7 +61,6 @@
   --tracking-wide: 0.04em;
   --tracking-label: 0.12em;
 
-  /* --- Spacing --- */
   --space-0: 0;
   --space-1: 4px;
   --space-2: 8px;
@@ -96,39 +75,74 @@
   --space-20: 80px;
   --space-24: 96px;
 
-  --radius-xs: 2px;
-  --radius-sm: 3px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
-  --radius-pill: 999px;
-
+  /* Near-square geometry and restrained charcoal depth. */
+  --radius-xs: 0;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-pill: 2px;
   --border-width: 1px;
   --border-width-thick: 2px;
-
-  --shadow-xs: 0 1px 2px rgba(20, 61, 25, 0.06);
-  --shadow-sm: 0 1px 3px rgba(20, 61, 25, 0.08), 0 1px 2px rgba(20, 61, 25, 0.06);
-  --shadow-md: 0 4px 14px rgba(20, 61, 25, 0.10);
-  --shadow-lg: 0 12px 34px rgba(20, 61, 25, 0.14);
-  --shadow-focus: 0 0 0 3px rgba(46, 163, 242, 0.35);
+  --shadow-xs: 0 1px 2px rgba(91, 89, 90, 0.10);
+  --shadow-sm: 0 2px 4px rgba(91, 89, 90, 0.12);
+  --shadow-md: 0 3px 8px rgba(91, 89, 90, 0.14);
+  --shadow-lg: 0 4px 12px rgba(91, 89, 90, 0.16);
+  --shadow-focus: 0 0 0 3px rgba(254, 182, 22, 0.40);
 
   --container: 1180px;
   --container-narrow: 760px;
   --header-h: 84px;
-
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 120ms;
   --dur-base: 200ms;
   --dur-slow: 320ms;
+
+  /* Transitional aliases for routes awaiting their component migration. */
+  --green-50: rgba(20, 89, 87, 0.08);
+  --green-100: rgba(20, 89, 87, 0.16);
+  --green-200: var(--brand-cream);
+  --green-300: var(--brand-sand);
+  --green-400: var(--brand-teal);
+  --green-500: var(--brand-teal);
+  --green-600: var(--brand-teal);
+  --green-700: var(--brand-teal);
+  --green-800: var(--brand-teal);
+  --sky-300: var(--brand-yellow);
+  --sky-500: var(--brand-yellow);
+  --gold-100: rgba(254, 182, 22, 0.16);
+  --gold-300: var(--brand-yellow);
+  --gold-400: var(--brand-yellow);
+  --amber: var(--brand-yellow);
+  --cream-50: var(--brand-cream);
+  --cream-100: var(--brand-sand);
+  --sand-50: var(--brand-sand);
+  --gray-50: rgba(91, 89, 90, 0.04);
+  --gray-100: rgba(91, 89, 90, 0.08);
+  --gray-200: rgba(91, 89, 90, 0.16);
+  --gray-300: rgba(91, 89, 90, 0.32);
+  --gray-400: rgba(91, 89, 90, 0.56);
+  --gray-500: var(--brand-charcoal);
+  --gray-600: var(--brand-charcoal);
+  --ink: var(--brand-charcoal);
+  --paper: var(--brand-paper);
+  --white: var(--brand-paper);
+  --danger: var(--brand-charcoal);
+  --weight-semibold: var(--weight-medium);
 }
 
-/* --- Base Reset --- */
-*, *::before, *::after { box-sizing: border-box; }
+/* --- Base reset --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   font-family: var(--font-body);
   font-size: var(--text-base);
+  font-weight: var(--weight-regular);
   line-height: var(--leading-normal);
   color: var(--text-body);
   background: var(--surface-page);
@@ -136,18 +150,23 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-h1, h2, h3, h4, h5 {
-  font-family: var(--font-heading);
-  color: var(--text-heading);
-  line-height: var(--leading-tight);
-  font-weight: 900;
+h1,
+h2,
+h3,
+h4,
+h5 {
   margin: 0 0 var(--space-4);
+  font-family: var(--font-heading);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-tight);
   letter-spacing: -0.02em;
+  color: var(--text-heading);
 }
+
 h1 { font-size: var(--text-5xl); }
-h2 { font-size: var(--text-3xl); font-weight: 800; }
-h3 { font-size: var(--text-2xl); font-weight: 700; }
-h4 { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: var(--text-3xl); }
+h3 { font-size: var(--text-2xl); }
+h4 { font-size: var(--text-xl); letter-spacing: -0.01em; }
 
 p { margin: 0 0 var(--space-4); }
 
@@ -156,29 +175,102 @@ a {
   text-decoration: none;
   transition: color var(--dur-fast) var(--ease-standard);
 }
+
 a:hover { color: var(--color-link-hover); }
 
-::selection { background: var(--green-100); color: var(--green-700); }
+::selection {
+  color: var(--brand-teal);
+  background: var(--brand-yellow);
+}
 
-img { max-width: 100%; display: block; }
+img { display: block; max-width: 100%; }
 
-button { cursor: pointer; }
-
-h1, h2, h3 { text-wrap: balance; }
-p { text-wrap: pretty; }
-
-button:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+button,
+input,
+textarea,
+select {
+  font: inherit;
   border-radius: var(--radius-sm);
 }
 
+button { cursor: pointer; }
+
+h1,
+h2,
+h3 { text-wrap: balance; }
+
+p { text-wrap: pretty; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* --- Reusable layout primitives --- */
+.dm-shell {
+  min-height: 100vh;
+  color: var(--text-body);
+  background: var(--surface-page);
+}
+
+.dm-container {
+  width: min(100%, var(--container));
+  margin-inline: auto;
+  padding-inline: 48px;
+}
+
+.dm-section {
+  padding-block: var(--space-20);
+}
+
+.dm-section--cream { background: var(--brand-cream); }
+.dm-section--sand { background: var(--brand-sand); }
+.dm-section--teal {
+  color: var(--brand-paper);
+  background: var(--brand-teal);
+}
+
+.dm-section--teal h1,
+.dm-section--teal h2,
+.dm-section--teal h3,
+.dm-section--teal h4,
+.dm-section--teal h5 {
+  color: var(--brand-paper);
+}
+
+.dm-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  overflow: hidden;
+  background: var(--brand-cream);
+  border-radius: 0;
+}
+
+.dm-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+}
+
+@media (max-width: 767px) {
+  .dm-container { padding-inline: 32px; }
+  .dm-section { padding-block: var(--space-16); }
+  .dm-editorial-grid { grid-template-columns: 1fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

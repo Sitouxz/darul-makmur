@@ -59,9 +59,9 @@ export const DM_STATUS = {
   },
   full: {
     label: 'Mosque is at capacity — overflow available',
-    dot: 'var(--danger)',
-    bg: 'var(--danger)',
-    text: '#fff',
+    dot: 'var(--brand-yellow)',
+    bg: 'var(--brand-charcoal)',
+    text: 'var(--brand-paper)',
     advice: 'The main hall is full. Overflow prayer space is available in the car park.',
     areas: { main: 1100, annexe: 250, ladies: 180 },
   },
