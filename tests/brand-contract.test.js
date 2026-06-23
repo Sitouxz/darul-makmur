@@ -1,0 +1,48 @@
+// @vitest-environment node
+import { readFileSync, readdirSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+const sourceDirectory = new URL('../src/', import.meta.url);
+const indexCss = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8');
+const sharedComponents = readFileSync(new URL('../src/components/shared.jsx', import.meta.url), 'utf8');
+
+function sourceFiles(directory = sourceDirectory) {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const entryUrl = new URL(entry.isDirectory() ? `${entry.name}/` : entry.name, directory);
+
+    if (entry.isDirectory()) return sourceFiles(entryUrl);
+    return entry.name.endsWith('.css') || entry.name.endsWith('.jsx') ? [entryUrl] : [];
+  });
+}
+
+const productionSource = sourceFiles().map((file) => readFileSync(file, 'utf8')).join('\n');
+
+describe('Darul Makmur brand contract', () => {
+  it('defines the approved brand color tokens', () => {
+    expect(indexCss).toContain('--brand-teal: #145957;');
+    expect(indexCss).toContain('--brand-yellow: #FEB616;');
+    expect(indexCss).toContain('--brand-sand: #DCC6AC;');
+    expect(indexCss).toContain('--brand-cream: #F6ECD1;');
+    expect(indexCss).toContain('--brand-charcoal: #5B595A;');
+  });
+
+  it('defines the approved typography weights', () => {
+    expect(indexCss).toContain('--weight-light: 300;');
+    expect(indexCss).toContain('--weight-regular: 400;');
+    expect(indexCss).toContain('--weight-medium: 500;');
+    expect(indexCss).toContain('--weight-bold: 700;');
+  });
+
+  it('rejects extra-bold CSS and JSX font weights in production source', () => {
+    const cssWeights = productionSource.match(/font-weight\s*:\s*['"]?(?:800|900)['"]?(?=\s*[,;}])/g) ?? [];
+    const jsxWeights = productionSource.match(/fontWeight\s*:\s*['"]?(?:800|900)['"]?(?=\s*[,;}])/g) ?? [];
+
+    expect({ cssWeights, jsxWeights }).toEqual({ cssWeights: [], jsxWeights: [] });
+  });
+
+  it('uses the new logo and removes legacy header typography', () => {
+    expect(sharedComponents).toContain('src="/logo.png"');
+    expect(sharedComponents).not.toContain('Masjid • Yishun');
+    expect(sharedComponents).not.toMatch(/fontWeight:\s*900\b/);
+  });
+});
