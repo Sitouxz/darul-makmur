@@ -1,35 +1,7 @@
-import { useState, useEffect } from 'react';
-import { Menu, X, Phone, Mail } from 'lucide-react';
-import { PRAYER_TIMES, MOSQUE_INFO } from '../data';
-
-/* ---- Islamic geometric ornament (khatam construction) ---- */
-export function IslamicStar({ size = 300, color = '#fff', opacity = 0.07, style: extraStyle = {} }) {
-  const c = size / 2;
-  const R = size * 0.433;
-  const r = size * 0.331;
-  const rc = size * 0.073;
-  const sq1 = [0, 90, 180, 270].map(deg => { const a = deg * Math.PI / 180; return `${c + R * Math.cos(a)},${c + R * Math.sin(a)}`; }).join(' ');
-  const sq2 = [45, 135, 225, 315].map(deg => { const a = deg * Math.PI / 180; return `${c + R * Math.cos(a)},${c + R * Math.sin(a)}`; }).join(' ');
-  const oct = [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].map(deg => { const a = deg * Math.PI / 180; return `${c + r * Math.cos(a)},${c + r * Math.sin(a)}`; }).join(' ');
-  const spokes = [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].map(deg => {
-    const a = deg * Math.PI / 180;
-    return <line key={deg} x1={c} y1={c} x2={c + r * Math.cos(a)} y2={c + r * Math.sin(a)} stroke={color} strokeWidth={size * 0.004} />;
-  });
-  return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true"
-      style={{ pointerEvents: 'none', opacity, display: 'block', ...extraStyle }} xmlns="http://www.w3.org/2000/svg">
-      <g fill="none" stroke={color} strokeWidth={size * 0.004}>
-        <circle cx={c} cy={c} r={R} />
-        <polygon points={sq1} />
-        <polygon points={sq2} />
-        <polygon points={oct} />
-        <circle cx={c} cy={c} r={r} />
-        {spokes}
-        <circle cx={c} cy={c} r={rc} />
-      </g>
-    </svg>
-  );
-}
+/* eslint-disable react-refresh/only-export-components */
+import { useEffect, useState } from 'react';
+import { Mail, Menu, Phone, X } from 'lucide-react';
+import { PRAYER_TIMES } from '../data';
 
 /* ---- Layout helpers ---- */
 export const containerStyle = {
@@ -42,23 +14,23 @@ export const containerStyle = {
 /* ---- Capacity / Status config ---- */
 export const DM_STATUS = {
   available: {
-    label: 'Mosque is open — plenty of space',
-    dot: 'var(--green-400)',
-    bg: 'var(--green-600)',
-    text: '#fff',
-    advice: 'All areas are open. Welcome — there is ample space for prayer.',
+    label: 'Mosque is open - plenty of space',
+    dot: 'var(--brand-cream)',
+    bg: 'var(--brand-teal)',
+    text: 'var(--brand-paper)',
+    advice: 'All areas are open. Welcome - there is ample space for prayer.',
     areas: { main: 350, annexe: 80, ladies: 50 },
   },
   filling: {
-    label: 'Mosque is filling up — arrive early',
-    dot: 'var(--gold-300)',
-    bg: '#7a5800',
-    text: '#fff',
+    label: 'Mosque is filling up - arrive early',
+    dot: 'var(--brand-teal)',
+    bg: 'var(--brand-yellow)',
+    text: 'var(--brand-teal)',
     advice: 'The mosque is getting busy. We recommend arriving 15 minutes early to find a good spot.',
     areas: { main: 820, annexe: 190, ladies: 130 },
   },
   full: {
-    label: 'Mosque is at capacity — overflow available',
+    label: 'Mosque is at capacity - overflow available',
     dot: 'var(--brand-yellow)',
     bg: 'var(--brand-charcoal)',
     text: 'var(--brand-paper)',
@@ -81,19 +53,19 @@ export function PrayerTimesBar() {
 
   return (
     <div style={{
-      background: 'var(--green-700)',
-      color: '#fff',
+      background: 'var(--brand-teal)',
+      color: 'var(--brand-paper)',
       fontSize: 'var(--text-xs)',
       fontFamily: 'var(--font-ui)',
     }}>
       <div style={{ ...containerStyle, display: 'flex', alignItems: 'center', gap: 'var(--space-6)', padding: '8px 24px', flexWrap: 'wrap' }}>
-        <span style={{ color: 'var(--green-200)', marginRight: 'var(--space-2)' }}>{dateStr}</span>
-        <span style={{ color: 'var(--green-300)', fontSize: 'var(--text-2xs)' }}>{hijriStr}</span>
+        <span style={{ color: 'var(--brand-cream)', marginRight: 'var(--space-2)', fontWeight: 'var(--weight-regular)' }}>{dateStr}</span>
+        <span style={{ color: 'var(--brand-sand)', fontSize: 'var(--text-2xs)', fontWeight: 'var(--weight-regular)' }}>{hijriStr}</span>
         <div style={{ display: 'flex', gap: 'var(--space-6)', marginLeft: 'auto', flexWrap: 'wrap' }}>
-          {PRAYER_TIMES.map(p => (
-            <span key={p.name} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
-              <span style={{ color: 'var(--green-300)', fontSize: 'var(--text-2xs)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>{p.name}</span>
-              <span style={{ fontWeight: 'var(--weight-semibold)', fontSize: 'var(--text-sm)' }}>{p.time}</span>
+          {PRAYER_TIMES.map((prayer) => (
+            <span key={prayer.name} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
+              <span style={{ color: 'var(--brand-sand)', fontSize: 'var(--text-2xs)', fontWeight: 'var(--weight-medium)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>{prayer.name}</span>
+              <span style={{ color: 'var(--brand-paper)', fontWeight: 'var(--weight-bold)', fontSize: 'var(--text-sm)' }}>{prayer.time}</span>
             </span>
           ))}
         </div>
@@ -128,102 +100,98 @@ export function DMHeader({ active, onNavigate }) {
   }, []);
 
   useEffect(() => {
-    if (!menuOpen) return;
-    const close = (e) => {
-      if (!e.target.closest('[data-mobile-nav]')) setMenuOpen(false);
+    if (!menuOpen) return undefined;
+    const close = (event) => {
+      if (!event.target.closest('[data-mobile-nav]')) setMenuOpen(false);
     };
     document.addEventListener('click', close);
     return () => document.removeEventListener('click', close);
   }, [menuOpen]);
 
-  const handleNav = (key) => { onNavigate(key); setMenuOpen(false); };
+  const handleNav = (key) => {
+    onNavigate(key);
+    setMenuOpen(false);
+  };
 
   return (
     <header style={{
       position: 'sticky',
       top: 0,
       zIndex: 100,
-      background: '#fff',
-      borderBottom: '1px solid var(--gray-100)',
-      boxShadow: 'var(--shadow-sm)',
+      background: 'var(--brand-paper)',
+      borderBottom: '1px solid rgba(91, 89, 90, 0.16)',
+      boxShadow: 'var(--shadow-xs)',
     }} data-mobile-nav>
       <PrayerTimesBar />
       <div style={{ ...containerStyle, height: 'var(--header-h)', display: 'flex', alignItems: 'center', gap: 'var(--space-8)' }}>
-        {/* Logo */}
         <button
           onClick={() => handleNav('home')}
           aria-label="Go to homepage"
-          style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}
+          style={{ background: 'var(--brand-paper)', border: 'none', borderRadius: 'var(--radius-xs)', padding: 'var(--space-2)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
         >
           <img
             src="/logo.png"
             alt="Masjid Darul Makmur"
-            style={{ width: 48, height: 48, objectFit: 'contain' }}
+            style={{ width: 138, height: 60, objectFit: 'contain' }}
           />
-          <div style={{ textAlign: 'left' }}>
-            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'var(--text-base)', color: 'var(--ink)', lineHeight: 1.2, letterSpacing: '-0.02em' }}>Darul Makmur</div>
-            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--gray-500)', letterSpacing: '0.04em' }}>Masjid • Yishun</div>
-          </div>
         </button>
 
-        {/* Desktop nav */}
         {!isMobile && (
           <nav style={{ display: 'flex', gap: 'var(--space-1)', marginLeft: 'auto', alignItems: 'center' }}>
-            {NAV.map(n => (
+            {NAV.map((item) => (
               <button
-                key={n.key}
-                onClick={() => handleNav(n.key)}
+                key={item.key}
+                onClick={() => handleNav(item.key)}
                 style={{
-                  background: 'none',
+                  background: 'transparent',
                   border: 'none',
+                  borderRadius: 'var(--radius-xs)',
                   padding: '6px var(--space-3)',
                   fontSize: 'var(--text-sm)',
                   fontFamily: 'var(--font-ui)',
-                  fontWeight: active === n.key ? 'var(--weight-semibold)' : 'var(--weight-regular)',
-                  color: active === n.key ? 'var(--green-600)' : 'var(--gray-600)',
-                  borderRadius: 'var(--radius-sm)',
+                  fontWeight: active === item.key ? 'var(--weight-medium)' : 'var(--weight-regular)',
+                  color: active === item.key ? 'var(--brand-teal)' : 'var(--brand-charcoal)',
                   cursor: 'pointer',
                   transition: 'color var(--dur-fast)',
                   whiteSpace: 'nowrap',
                 }}
               >
-                {n.label}
+                {item.label}
               </button>
             ))}
             <button
               onClick={() => handleNav('donate')}
               style={{
                 marginLeft: 'var(--space-4)',
-                background: 'var(--green-600)',
-                color: '#fff',
+                background: 'var(--brand-teal)',
+                color: 'var(--brand-paper)',
                 border: 'none',
                 borderRadius: 'var(--radius-sm)',
                 padding: '8px 20px',
                 fontSize: 'var(--text-sm)',
                 fontFamily: 'var(--font-ui)',
-                fontWeight: 'var(--weight-semibold)',
+                fontWeight: 'var(--weight-medium)',
                 cursor: 'pointer',
                 transition: 'background var(--dur-fast)',
               }}
-              onMouseEnter={e => e.currentTarget.style.background = 'var(--green-700)'}
-              onMouseLeave={e => e.currentTarget.style.background = 'var(--green-600)'}
+              onMouseEnter={(event) => { event.currentTarget.style.background = 'var(--brand-charcoal)'; }}
+              onMouseLeave={(event) => { event.currentTarget.style.background = 'var(--brand-teal)'; }}
             >
               Donate
             </button>
           </nav>
         )}
 
-        {/* Mobile hamburger */}
         {isMobile && (
           <button
-            onClick={e => { e.stopPropagation(); setMenuOpen(m => !m); }}
+            onClick={(event) => { event.stopPropagation(); setMenuOpen((isOpen) => !isOpen); }}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             style={{
-              marginLeft: 'auto', background: 'none', border: '1px solid var(--gray-200)',
+              marginLeft: 'auto', background: 'var(--brand-paper)', border: '1px solid rgba(91, 89, 90, 0.32)',
               borderRadius: 'var(--radius-sm)', padding: 8, cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              minWidth: 44, minHeight: 44, color: 'var(--ink)',
+              minWidth: 44, minHeight: 44, color: 'var(--brand-charcoal)',
             }}
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -231,43 +199,43 @@ export function DMHeader({ active, onNavigate }) {
         )}
       </div>
 
-      {/* Mobile menu drawer */}
       {isMobile && menuOpen && (
         <nav style={{
           position: 'absolute', left: 0, right: 0,
-          background: '#fff',
-          borderBottom: '1px solid var(--gray-100)',
+          background: 'var(--brand-paper)',
+          borderBottom: '1px solid rgba(91, 89, 90, 0.16)',
           boxShadow: 'var(--shadow-md)',
         }}>
-          {NAV.map(n => (
+          {NAV.map((item) => (
             <button
-              key={n.key}
-              onClick={() => handleNav(n.key)}
+              key={item.key}
+              onClick={() => handleNav(item.key)}
               style={{
                 display: 'block', width: '100%',
-                background: active === n.key ? 'var(--green-50)' : 'transparent',
+                background: active === item.key ? 'rgba(20, 89, 87, 0.08)' : 'transparent',
                 border: 'none',
-                borderBottom: '1px solid var(--gray-50)',
+                borderBottom: '1px solid rgba(91, 89, 90, 0.08)',
+                borderRadius: 'var(--radius-xs)',
                 padding: 'var(--space-4) var(--space-6)',
                 textAlign: 'left',
                 fontSize: 'var(--text-base)',
                 fontFamily: 'var(--font-ui)',
-                fontWeight: active === n.key ? 'var(--weight-semibold)' : 'var(--weight-regular)',
-                color: active === n.key ? 'var(--green-600)' : 'var(--ink)',
+                fontWeight: active === item.key ? 'var(--weight-medium)' : 'var(--weight-regular)',
+                color: active === item.key ? 'var(--brand-teal)' : 'var(--brand-charcoal)',
                 cursor: 'pointer',
               }}
             >
-              {n.label}
+              {item.label}
             </button>
           ))}
           <div style={{ padding: 'var(--space-4) var(--space-6)' }}>
             <button
               onClick={() => handleNav('donate')}
               style={{
-                width: '100%', background: 'var(--green-600)', color: '#fff',
+                width: '100%', background: 'var(--brand-teal)', color: 'var(--brand-paper)',
                 border: 'none', borderRadius: 'var(--radius-sm)',
                 padding: 'var(--space-3)', fontSize: 'var(--text-base)',
-                fontFamily: 'var(--font-ui)', fontWeight: 'var(--weight-semibold)',
+                fontFamily: 'var(--font-ui)', fontWeight: 'var(--weight-medium)',
                 cursor: 'pointer',
               }}
             >
@@ -282,7 +250,7 @@ export function DMHeader({ active, onNavigate }) {
 
 /* ---- Capacity Strip ---- */
 export function DMCapacityStrip({ status, onNavigate }) {
-  const s = DM_STATUS[status] || DM_STATUS.available;
+  const currentStatus = DM_STATUS[status] || DM_STATUS.available;
   return (
     <button
       onClick={() => onNavigate('capacity')}
@@ -293,38 +261,32 @@ export function DMCapacityStrip({ status, onNavigate }) {
         gap: 'var(--space-2)',
         width: '100%',
         padding: '10px var(--space-6)',
-        background: s.bg,
-        color: s.text,
+        background: currentStatus.bg,
+        color: currentStatus.text,
         border: 'none',
+        borderRadius: 'var(--radius-xs)',
         cursor: 'pointer',
         fontSize: 'var(--text-sm)',
         fontFamily: 'var(--font-ui)',
-        fontWeight: 'var(--weight-semibold)',
+        fontWeight: 'var(--weight-medium)',
       }}
     >
-      <span style={{ width: 8, height: 8, borderRadius: '50%', background: s.dot, display: 'inline-block' }} />
-      {s.label}
-      <span style={{ fontSize: 'var(--text-xs)', opacity: 0.8, marginLeft: 4 }}>→ View details</span>
+      <span style={{ width: 8, height: 8, borderRadius: '50%', background: currentStatus.dot, display: 'inline-block' }} />
+      {currentStatus.label}
+      <span style={{ fontSize: 'var(--text-xs)', fontWeight: 'var(--weight-regular)', opacity: 0.88, marginLeft: 4 }}>→ View details</span>
     </button>
   );
 }
 
 /* ---- Page Intro Band ---- */
-export function DMPageIntro({ eyebrow, title, lede, children, image, bgPosition = 'center 40%' }) {
+export function DMPageIntro({ eyebrow, title, lede, children }) {
   return (
     <section style={{
-      background: 'var(--surface-deep)',
-      color: '#fff',
-      padding: 'var(--space-16) 0 var(--space-12)',
-      position: 'relative',
-      overflow: 'hidden',
+      background: 'var(--brand-teal)',
+      color: 'var(--brand-paper)',
+      padding: 'var(--space-24) 0 var(--space-20)',
     }}>
-      {image && <>
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: `url(${image})`, backgroundSize: 'cover', backgroundPosition: bgPosition, backgroundRepeat: 'no-repeat' }} />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(14,44,18,0.98) 0%, rgba(14,44,18,0.97) 42%, rgba(14,44,18,0.78) 62%, rgba(14,44,18,0.48) 100%)' }} />
-      </>}
-      <IslamicStar size={280} opacity={0.07} style={{ position: 'absolute', right: -20, top: '50%', transform: 'translateY(-50%)' }} />
-      <div style={{ ...containerStyle, position: 'relative' }}>
+      <div style={containerStyle}>
         {eyebrow && (
           <div style={{
             fontSize: 'var(--text-xs)',
@@ -332,12 +294,12 @@ export function DMPageIntro({ eyebrow, title, lede, children, image, bgPosition 
             fontWeight: 'var(--weight-bold)',
             letterSpacing: 'var(--tracking-label)',
             textTransform: 'uppercase',
-            color: 'var(--green-300)',
+            color: 'var(--brand-sand)',
             marginBottom: 'var(--space-3)',
           }}>{eyebrow}</div>
         )}
-        <h1 style={{ color: '#fff', marginBottom: lede ? 'var(--space-4)' : 0, fontSize: 'var(--text-4xl)' }}>{title}</h1>
-        {lede && <p style={{ color: 'var(--green-200)', fontSize: 'var(--text-lg)', maxWidth: 560, marginBottom: 0 }}>{lede}</p>}
+        <h1 style={{ color: 'var(--brand-paper)', marginBottom: lede ? 'var(--space-4)' : 0, fontSize: 'var(--text-4xl)' }}>{title}</h1>
+        {lede && <p style={{ color: 'var(--brand-cream)', fontSize: 'var(--text-lg)', fontWeight: 'var(--weight-regular)', maxWidth: 560, marginBottom: 0 }}>{lede}</p>}
         {children}
       </div>
     </section>
@@ -355,16 +317,16 @@ export function SectionHeading({ eyebrow, title, align = 'left' }) {
           fontWeight: 'var(--weight-bold)',
           letterSpacing: 'var(--tracking-label)',
           textTransform: 'uppercase',
-          color: 'var(--color-primary-strong)',
+          color: 'var(--brand-teal)',
           marginBottom: 'var(--space-2)',
         }}>{eyebrow}</div>
       )}
       <h2 style={{ margin: 0, fontSize: 'var(--text-3xl)' }}>{title}</h2>
       <hr style={{
-        width: 56, height: 3, border: 0,
+        width: 56, height: 2, border: 0,
         margin: align === 'center' ? 'var(--space-4) auto' : 'var(--space-4) 0',
-        background: 'var(--color-primary)',
-        borderRadius: 'var(--radius-pill)',
+        background: 'var(--brand-yellow)',
+        borderRadius: 'var(--radius-xs)',
       }} />
     </div>
   );
@@ -373,19 +335,19 @@ export function SectionHeading({ eyebrow, title, align = 'left' }) {
 /* ---- Badge ---- */
 export function Badge({ children, variant = 'default' }) {
   const styles = {
-    default: { background: 'var(--green-50)', color: 'var(--green-700)' },
-    gold: { background: 'var(--gold-100)', color: '#7a5800' },
-    gray: { background: 'var(--gray-100)', color: 'var(--gray-600)' },
-    full: { background: '#fde8e6', color: 'var(--danger)' },
+    default: { background: 'rgba(20, 89, 87, 0.10)', color: 'var(--brand-teal)' },
+    gold: { background: 'rgba(254, 182, 22, 0.20)', color: 'var(--brand-charcoal)' },
+    gray: { background: 'rgba(91, 89, 90, 0.10)', color: 'var(--brand-charcoal)' },
+    full: { background: 'var(--brand-charcoal)', color: 'var(--brand-paper)' },
   };
   return (
     <span style={{
       display: 'inline-block',
       padding: '2px 10px',
-      borderRadius: 'var(--radius-pill)',
+      borderRadius: 'var(--radius-xs)',
       fontSize: 'var(--text-xs)',
       fontFamily: 'var(--font-ui)',
-      fontWeight: 'var(--weight-semibold)',
+      fontWeight: 'var(--weight-medium)',
       ...styles[variant],
     }}>
       {children}
@@ -397,7 +359,7 @@ export function Badge({ children, variant = 'default' }) {
 export function Button({ children, variant = 'primary', size = 'md', onClick, disabled, style: extraStyle }) {
   const base = {
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-    fontFamily: 'var(--font-ui)', fontWeight: 'var(--weight-semibold)',
+    fontFamily: 'var(--font-ui)', fontWeight: 'var(--weight-medium)',
     borderRadius: 'var(--radius-sm)', border: 'none', cursor: disabled ? 'not-allowed' : 'pointer',
     transition: 'background var(--dur-fast), opacity var(--dur-fast)',
     opacity: disabled ? 0.6 : 1,
@@ -408,14 +370,14 @@ export function Button({ children, variant = 'primary', size = 'md', onClick, di
     lg: { padding: '14px 28px', fontSize: 'var(--text-base)' },
   };
   const variants = {
-    primary: { background: 'var(--green-600)', color: '#fff' },
-    secondary: { background: 'var(--green-50)', color: 'var(--green-700)' },
-    outline: { background: 'transparent', color: 'var(--green-600)', border: '1.5px solid var(--green-300)' },
-    ghost: { background: 'transparent', color: 'var(--green-600)' },
-    gold: { background: 'var(--gold-300)', color: '#3d2c00' },
-    danger: { background: 'var(--danger)', color: '#fff' },
-    white: { background: '#fff', color: 'var(--green-700)' },
-    'white-outline': { background: 'transparent', color: '#fff', border: '1.5px solid rgba(255,255,255,0.5)' },
+    primary: { background: 'var(--brand-teal)', color: 'var(--brand-paper)' },
+    secondary: { background: 'var(--brand-cream)', color: 'var(--brand-teal)' },
+    outline: { background: 'transparent', color: 'var(--brand-teal)', border: '1px solid var(--brand-teal)' },
+    ghost: { background: 'transparent', color: 'var(--brand-teal)' },
+    gold: { background: 'var(--brand-yellow)', color: 'var(--brand-teal)' },
+    danger: { background: 'var(--brand-charcoal)', color: 'var(--brand-paper)' },
+    white: { background: 'var(--brand-paper)', color: 'var(--brand-teal)' },
+    'white-outline': { background: 'transparent', color: 'var(--brand-paper)', border: '1px solid rgba(246, 236, 209, 0.72)' },
   };
   return (
     <button
@@ -428,100 +390,96 @@ export function Button({ children, variant = 'primary', size = 'md', onClick, di
   );
 }
 
-/* ---- Input ---- */
+/* ---- Form controls ---- */
+const fieldLabelStyle = {
+  fontSize: 'var(--text-sm)',
+  fontFamily: 'var(--font-ui)',
+  fontWeight: 'var(--weight-bold)',
+  color: 'var(--brand-charcoal)',
+};
+
+const fieldStyle = {
+  padding: '10px var(--space-3)',
+  border: '1px solid rgba(91, 89, 90, 0.32)',
+  borderRadius: 'var(--radius-sm)',
+  fontSize: 'var(--text-base)',
+  fontFamily: 'var(--font-body)',
+  fontWeight: 'var(--weight-regular)',
+  color: 'var(--brand-charcoal)',
+  background: 'var(--brand-paper)',
+  outline: 'none',
+  transition: 'border-color var(--dur-fast), box-shadow var(--dur-fast)',
+};
+
+const focusField = (event) => {
+  event.target.style.borderColor = 'var(--brand-yellow)';
+  event.target.style.boxShadow = 'var(--shadow-focus)';
+};
+
+const blurField = (event) => {
+  event.target.style.borderColor = 'rgba(91, 89, 90, 0.32)';
+  event.target.style.boxShadow = 'none';
+};
+
+function FieldLabel({ label, required }) {
+  if (!label) return null;
+  return (
+    <label style={fieldLabelStyle}>
+      {label}{required && <span style={{ color: 'var(--brand-teal)', marginLeft: 2 }}>*</span>}
+    </label>
+  );
+}
+
 export function Input({ label, value, onChange, placeholder, type = 'text', required }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
-      {label && (
-        <label style={{ fontSize: 'var(--text-sm)', fontFamily: 'var(--font-ui)', fontWeight: 'var(--weight-semibold)', color: 'var(--ink)' }}>
-          {label}{required && <span style={{ color: 'var(--danger)', marginLeft: 2 }}>*</span>}
-        </label>
-      )}
+      <FieldLabel label={label} required={required} />
       <input
         type={type}
         value={value}
         onChange={onChange}
         placeholder={placeholder}
         required={required}
-        style={{
-          padding: '10px var(--space-3)',
-          border: '1px solid var(--gray-200)',
-          borderRadius: 'var(--radius-sm)',
-          fontSize: 'var(--text-base)',
-          fontFamily: 'var(--font-body)',
-          color: 'var(--ink)',
-          background: '#fff',
-          outline: 'none',
-          transition: 'border-color var(--dur-fast), box-shadow var(--dur-fast)',
-        }}
-        onFocus={e => { e.target.style.borderColor = 'var(--sky-300)'; e.target.style.boxShadow = 'var(--shadow-focus)'; }}
-        onBlur={e => { e.target.style.borderColor = 'var(--gray-200)'; e.target.style.boxShadow = 'none'; }}
+        style={fieldStyle}
+        onFocus={focusField}
+        onBlur={blurField}
       />
     </div>
   );
 }
 
-/* ---- Textarea ---- */
 export function Textarea({ label, value, onChange, placeholder, rows = 4, required }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
-      {label && (
-        <label style={{ fontSize: 'var(--text-sm)', fontFamily: 'var(--font-ui)', fontWeight: 'var(--weight-semibold)', color: 'var(--ink)' }}>
-          {label}{required && <span style={{ color: 'var(--danger)', marginLeft: 2 }}>*</span>}
-        </label>
-      )}
+      <FieldLabel label={label} required={required} />
       <textarea
         value={value}
         onChange={onChange}
         placeholder={placeholder}
         rows={rows}
         required={required}
-        style={{
-          padding: '10px var(--space-3)',
-          border: '1px solid var(--gray-200)',
-          borderRadius: 'var(--radius-sm)',
-          fontSize: 'var(--text-base)',
-          fontFamily: 'var(--font-body)',
-          color: 'var(--ink)',
-          background: '#fff',
-          outline: 'none',
-          resize: 'vertical',
-          transition: 'border-color var(--dur-fast), box-shadow var(--dur-fast)',
-        }}
-        onFocus={e => { e.target.style.borderColor = 'var(--sky-300)'; e.target.style.boxShadow = 'var(--shadow-focus)'; }}
-        onBlur={e => { e.target.style.borderColor = 'var(--gray-200)'; e.target.style.boxShadow = 'none'; }}
+        style={{ ...fieldStyle, resize: 'vertical' }}
+        onFocus={focusField}
+        onBlur={blurField}
       />
     </div>
   );
 }
 
-/* ---- Select ---- */
 export function Select({ label, value, onChange, options, required }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
-      {label && (
-        <label style={{ fontSize: 'var(--text-sm)', fontFamily: 'var(--font-ui)', fontWeight: 'var(--weight-semibold)', color: 'var(--ink)' }}>
-          {label}{required && <span style={{ color: 'var(--danger)', marginLeft: 2 }}>*</span>}
-        </label>
-      )}
+      <FieldLabel label={label} required={required} />
       <select
         value={value}
         onChange={onChange}
         required={required}
-        style={{
-          padding: '10px var(--space-3)',
-          border: '1px solid var(--gray-200)',
-          borderRadius: 'var(--radius-sm)',
-          fontSize: 'var(--text-base)',
-          fontFamily: 'var(--font-body)',
-          color: 'var(--ink)',
-          background: '#fff',
-          outline: 'none',
-          appearance: 'auto',
-        }}
+        style={{ ...fieldStyle, appearance: 'auto' }}
+        onFocus={focusField}
+        onBlur={blurField}
       >
-        {options.map(o => (
-          <option key={o.value} value={o.value}>{o.label}</option>
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>{option.label}</option>
         ))}
       </select>
     </div>
@@ -534,28 +492,29 @@ export function Tabs({ tabs, active, onChange }) {
     <div style={{
       display: 'flex',
       gap: 0,
-      borderBottom: '2px solid var(--gray-100)',
+      borderBottom: '2px solid rgba(91, 89, 90, 0.16)',
       marginBottom: 'var(--space-8)',
     }}>
-      {tabs.map(t => (
+      {tabs.map((tab) => (
         <button
-          key={t.key}
-          onClick={() => onChange(t.key)}
+          key={tab.key}
+          onClick={() => onChange(tab.key)}
           style={{
-            background: 'none',
+            background: 'transparent',
             border: 'none',
-            borderBottom: active === t.key ? '2px solid var(--green-600)' : '2px solid transparent',
+            borderBottom: active === tab.key ? '2px solid var(--brand-teal)' : '2px solid transparent',
+            borderRadius: 'var(--radius-xs)',
             marginBottom: -2,
             padding: 'var(--space-3) var(--space-5)',
             fontSize: 'var(--text-sm)',
             fontFamily: 'var(--font-ui)',
-            fontWeight: active === t.key ? 'var(--weight-semibold)' : 'var(--weight-regular)',
-            color: active === t.key ? 'var(--green-600)' : 'var(--gray-500)',
+            fontWeight: active === tab.key ? 'var(--weight-medium)' : 'var(--weight-regular)',
+            color: active === tab.key ? 'var(--brand-teal)' : 'var(--brand-charcoal)',
             cursor: 'pointer',
             transition: 'color var(--dur-fast)',
           }}
         >
-          {t.label}
+          {tab.label}
         </button>
       ))}
     </div>
@@ -569,15 +528,15 @@ export function Chip({ children, active, onClick }) {
       onClick={onClick}
       style={{
         padding: '6px 14px',
-        borderRadius: 'var(--radius-pill)',
+        borderRadius: 'var(--radius-sm)',
         fontSize: 'var(--text-sm)',
         fontFamily: 'var(--font-ui)',
-        fontWeight: 'var(--weight-semibold)',
-        border: active ? 'none' : '1px solid var(--gray-200)',
-        background: active ? 'var(--green-600)' : '#fff',
-        color: active ? '#fff' : 'var(--gray-600)',
+        fontWeight: 'var(--weight-medium)',
+        border: active ? '1px solid var(--brand-teal)' : '1px solid rgba(91, 89, 90, 0.32)',
+        background: active ? 'var(--brand-teal)' : 'var(--brand-paper)',
+        color: active ? 'var(--brand-paper)' : 'var(--brand-charcoal)',
         cursor: 'pointer',
-        transition: 'all var(--dur-fast)',
+        transition: 'background var(--dur-fast), color var(--dur-fast)',
       }}
     >
       {children}
@@ -593,15 +552,15 @@ export function Modal({ open, onClose, title, children, width = 560 }) {
       onClick={onClose}
       style={{
         position: 'fixed', inset: 0, zIndex: 1000,
-        background: 'rgba(0,0,0,0.5)',
+        background: 'rgba(91, 89, 90, 0.64)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         padding: 'var(--space-6)',
       }}
     >
       <div
-        onClick={e => e.stopPropagation()}
+        onClick={(event) => event.stopPropagation()}
         style={{
-          background: '#fff',
+          background: 'var(--brand-paper)',
           borderRadius: 'var(--radius-md)',
           width: '100%',
           maxWidth: width,
@@ -613,13 +572,14 @@ export function Modal({ open, onClose, title, children, width = 560 }) {
         <div style={{
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           padding: 'var(--space-6)',
-          borderBottom: '1px solid var(--gray-100)',
+          borderBottom: '1px solid rgba(91, 89, 90, 0.16)',
         }}>
           <h3 style={{ margin: 0, fontSize: 'var(--text-xl)' }}>{title}</h3>
           <button
             onClick={onClose}
-            style={{ background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: 'var(--gray-400)', padding: 4 }}
-          >✕</button>
+            aria-label="Close dialog"
+            style={{ background: 'transparent', border: 'none', borderRadius: 'var(--radius-xs)', fontSize: 20, fontWeight: 'var(--weight-regular)', cursor: 'pointer', color: 'var(--brand-charcoal)', padding: 4 }}
+          >×</button>
         </div>
         <div style={{ padding: 'var(--space-6)' }}>{children}</div>
       </div>
@@ -630,41 +590,32 @@ export function Modal({ open, onClose, title, children, width = 560 }) {
 /* ---- Footer ---- */
 export function DMFooter({ onNavigate }) {
   return (
-    <footer style={{ background: 'var(--green-600)', color: '#fff', padding: 'var(--space-16) 0 var(--space-8)' }}>
+    <footer style={{ background: 'var(--brand-teal)', color: 'var(--brand-paper)', padding: 'var(--space-16) 0 var(--space-8)' }}>
       <div style={{ ...containerStyle, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--space-10)' }}>
-        {/* Brand */}
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', marginBottom: 'var(--space-4)' }}>
-            <div style={{ width: 52, height: 52, background: '#fff', borderRadius: 'var(--radius-sm)', padding: 4, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <img src="/logo.png" alt="" style={{ width: 44, height: 44, objectFit: 'contain' }} />
-            </div>
-            <div>
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'var(--text-base)', color: '#fff', letterSpacing: '-0.02em' }}>Darul Makmur</div>
-              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--gold-300)', letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 500 }}>A Home for Spiritual Growth</div>
-            </div>
+          <div style={{ width: 164, background: 'var(--brand-cream)', borderRadius: 'var(--radius-xs)', padding: 'var(--space-3)', marginBottom: 'var(--space-4)' }}>
+            <img src="/logo.png" alt="" style={{ width: '100%', height: 58, objectFit: 'contain' }} />
           </div>
-          <p style={{ color: 'var(--green-200)', fontSize: 'var(--text-sm)', lineHeight: 'var(--leading-relaxed)', marginBottom: 0 }}>
+          <p style={{ color: 'var(--brand-cream)', fontSize: 'var(--text-sm)', fontWeight: 'var(--weight-regular)', lineHeight: 'var(--leading-relaxed)', marginBottom: 0 }}>
             Serving the Yishun community and beyond since 1988.
           </p>
         </div>
 
-        {/* Address */}
         <div>
-          <div style={{ fontSize: 'var(--text-xs)', fontWeight: 'var(--weight-bold)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--green-300)', marginBottom: 'var(--space-4)' }}>Visit Us</div>
-          <p style={{ color: 'var(--green-100)', fontSize: 'var(--text-sm)', lineHeight: 1.7, margin: '0 0 var(--space-2)' }}>
+          <div style={{ fontSize: 'var(--text-xs)', fontWeight: 'var(--weight-bold)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--brand-sand)', marginBottom: 'var(--space-4)' }}>Visit Us</div>
+          <p style={{ color: 'var(--brand-cream)', fontSize: 'var(--text-sm)', fontWeight: 'var(--weight-regular)', lineHeight: 1.7, margin: '0 0 var(--space-2)' }}>
             950 Yishun Ave 2<br />Singapore 769099
           </p>
-          <p style={{ color: 'var(--green-200)', fontSize: 'var(--text-sm)', margin: '0 0 var(--space-1)', display: 'flex', alignItems: 'center', gap: 6 }}>
+          <p style={{ color: 'var(--brand-cream)', fontSize: 'var(--text-sm)', fontWeight: 'var(--weight-regular)', margin: '0 0 var(--space-1)', display: 'flex', alignItems: 'center', gap: 6 }}>
             <Phone size={13} /> +65 6752 1402
           </p>
-          <p style={{ color: 'var(--green-200)', fontSize: 'var(--text-sm)', margin: 0, display: 'flex', alignItems: 'center', gap: 6 }}>
+          <p style={{ color: 'var(--brand-cream)', fontSize: 'var(--text-sm)', fontWeight: 'var(--weight-regular)', margin: 0, display: 'flex', alignItems: 'center', gap: 6 }}>
             <Mail size={13} /> corporate@darulmakmur.mosque.sg
           </p>
         </div>
 
-        {/* Quick Links */}
         <div>
-          <div style={{ fontSize: 'var(--text-xs)', fontWeight: 'var(--weight-bold)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--green-300)', marginBottom: 'var(--space-4)' }}>Quick Links</div>
+          <div style={{ fontSize: 'var(--text-xs)', fontWeight: 'var(--weight-bold)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--brand-sand)', marginBottom: 'var(--space-4)' }}>Quick Links</div>
           {[
             ['Programs & Classes', 'programs'],
             ['Book a Facility', 'booking'],
@@ -678,36 +629,34 @@ export function DMFooter({ onNavigate }) {
               key={key}
               onClick={() => onNavigate(key)}
               style={{
-                display: 'block', background: 'none', border: 'none', padding: '3px 0',
-                color: 'var(--green-200)', fontSize: 'var(--text-sm)', cursor: 'pointer',
-                textAlign: 'left',
-                transition: 'color var(--dur-fast)',
+                display: 'block', background: 'transparent', border: 'none', borderRadius: 'var(--radius-xs)', padding: '3px 0',
+                color: 'var(--brand-cream)', fontSize: 'var(--text-sm)', fontWeight: 'var(--weight-regular)', cursor: 'pointer',
+                textAlign: 'left', transition: 'color var(--dur-fast)',
               }}
-              onMouseEnter={e => e.target.style.color = '#fff'}
-              onMouseLeave={e => e.target.style.color = 'var(--green-200)'}
+              onMouseEnter={(event) => { event.currentTarget.style.color = 'var(--brand-paper)'; }}
+              onMouseLeave={(event) => { event.currentTarget.style.color = 'var(--brand-cream)'; }}
             >
               {label}
             </button>
           ))}
         </div>
 
-        {/* Prayer times quick ref */}
         <div>
-          <div style={{ fontSize: 'var(--text-xs)', fontWeight: 'var(--weight-bold)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--green-300)', marginBottom: 'var(--space-4)' }}>Today's Prayers</div>
-          {PRAYER_TIMES.map(p => (
-            <div key={p.name} style={{ display: 'flex', justifyContent: 'space-between', padding: '3px 0', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
-              <span style={{ color: 'var(--green-200)', fontSize: 'var(--text-sm)' }}>{p.name}</span>
-              <span style={{ color: '#fff', fontSize: 'var(--text-sm)', fontWeight: 'var(--weight-semibold)' }}>{p.time}</span>
+          <div style={{ fontSize: 'var(--text-xs)', fontWeight: 'var(--weight-bold)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--brand-sand)', marginBottom: 'var(--space-4)' }}>Today's Prayers</div>
+          {PRAYER_TIMES.map((prayer) => (
+            <div key={prayer.name} style={{ display: 'flex', justifyContent: 'space-between', padding: '3px 0', borderBottom: '1px solid rgba(246, 236, 209, 0.16)' }}>
+              <span style={{ color: 'var(--brand-cream)', fontSize: 'var(--text-sm)', fontWeight: 'var(--weight-regular)' }}>{prayer.name}</span>
+              <span style={{ color: 'var(--brand-paper)', fontSize: 'var(--text-sm)', fontWeight: 'var(--weight-medium)' }}>{prayer.time}</span>
             </div>
           ))}
         </div>
       </div>
 
-      <div style={{ ...containerStyle, marginTop: 'var(--space-12)', paddingTop: 'var(--space-6)', borderTop: '1px solid rgba(255,255,255,0.1)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--space-4)' }}>
-        <p style={{ color: 'var(--green-300)', fontSize: 'var(--text-xs)', margin: 0 }}>
+      <div style={{ ...containerStyle, marginTop: 'var(--space-12)', paddingTop: 'var(--space-6)', borderTop: '1px solid rgba(246, 236, 209, 0.20)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--space-4)' }}>
+        <p style={{ color: 'var(--brand-sand)', fontSize: 'var(--text-xs)', fontWeight: 'var(--weight-regular)', margin: 0 }}>
           © {new Date().getFullYear()} Masjid Darul Makmur. UEN T08SM0001A. All rights reserved.
         </p>
-        <p style={{ color: 'var(--green-400)', fontSize: 'var(--text-xs)', margin: 0 }}>
+        <p style={{ color: 'var(--brand-cream)', fontSize: 'var(--text-xs)', fontWeight: 'var(--weight-regular)', margin: 0 }}>
           Registered under Majlis Ugama Islam Singapura (MUIS)
         </p>
       </div>

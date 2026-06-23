@@ -42,6 +42,11 @@ describe('Darul Makmur brand contract', () => {
     expect(sharedComponents).toContain("text: 'var(--brand-paper)'");
   });
 
+  it('uses teal text on shared yellow status and action controls', () => {
+    expect(sharedComponents).toMatch(/filling:\s*{[\s\S]*?bg:\s*'var\(--brand-yellow\)',\s*text:\s*'var\(--brand-teal\)'/);
+    expect(sharedComponents).toMatch(/gold:\s*{\s*background:\s*'var\(--brand-yellow\)',\s*color:\s*'var\(--brand-teal\)'/);
+  });
+
   it('rejects extra-bold CSS and JSX font weights in production source', () => {
     const cssWeights = productionSource.match(/font-weight\s*:\s*['"]?(?:800|900)['"]?(?=\s*[,;}])/g) ?? [];
     const jsxWeights = productionSource.match(/fontWeight\s*:\s*['"]?(?:800|900)['"]?(?=\s*[,;}])/g) ?? [];

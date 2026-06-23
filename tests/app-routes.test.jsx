@@ -23,6 +23,8 @@ function renderAt(path) {
   );
 }
 
+const renderRoute = renderAt;
+
 describe('app routes', () => {
   it.each(routes)('renders %s with its named H1', (path, heading) => {
     renderAt(path);
@@ -36,5 +38,11 @@ describe('app routes', () => {
     fireEvent.click(screen.getByRole('button', { name: /Mosque is filling up/i }));
 
     expect(screen.getByRole('heading', { level: 1, name: 'Mosque Capacity' })).toBeInTheDocument();
+  });
+
+  it('uses one complete approved logo in the header without reconstructed copy', () => {
+    renderRoute('/');
+    expect(screen.getAllByRole('img', { name: 'Masjid Darul Makmur' })).toHaveLength(1);
+    expect(screen.queryByText('Masjid • Yishun')).not.toBeInTheDocument();
   });
 });

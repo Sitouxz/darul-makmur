@@ -50,7 +50,7 @@ function AppShell() {
   const activeKey = Object.entries(PAGE_TO_PATH).find(([, p]) => p === location.pathname)?.[0] ?? 'home';
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div className="dm-shell" style={{ display: 'flex', flexDirection: 'column' }}>
       <DMHeader active={activeKey} onNavigate={goTo} />
       {showCapacityStrip && <DMCapacityStrip status={capacityStatus} onNavigate={goTo} />}
       <main style={{ flex: 1 }}>

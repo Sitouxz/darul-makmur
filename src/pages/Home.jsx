@@ -1,5 +1,5 @@
-import { MapPin, Clock, Users, Book, PlayCircle, Camera, Phone, ChevronRight, DollarSign, Landmark, BookOpen, Leaf } from 'lucide-react';
-import { SectionHeading, Badge, Button, containerStyle, DMCapacityStrip, IslamicStar } from '../components/shared';
+import { MapPin, Clock, Users, Book, PlayCircle, ChevronRight, DollarSign, Landmark, BookOpen, Leaf } from 'lucide-react';
+import { SectionHeading, Badge, Button, containerStyle } from '../components/shared';
 import { ANNOUNCEMENTS, PROGRAMS } from '../data';
 
 
@@ -75,7 +75,7 @@ const WAYFINDING = [
   { key: 'capacity', icon: Users, label: 'Capacity', desc: 'Live status' },
 ];
 
-export default function Home({ onNavigate, capacityStatus, showCapacityStrip }) {
+export default function Home({ onNavigate }) {
   return (
     <div>
       {/* Hero — deep green */}
@@ -98,11 +98,6 @@ export default function Home({ onNavigate, capacityStatus, showCapacityStrip }) 
         <div style={{
           position: 'absolute', inset: 0,
           background: 'linear-gradient(to right, #0e2c12 0%, #0e2c12 42%, rgba(14,44,18,0.85) 60%, rgba(14,44,18,0.3) 100%)',
-        }} />
-        {/* Islamic geometric ornament — architectural texture on the right */}
-        <IslamicStar size={520} opacity={0.09} style={{
-          position: 'absolute', right: -80, top: '50%',
-          transform: 'translateY(-50%)',
         }} />
         <div style={{ ...containerStyle, position: 'relative' }}>
           <div style={{
@@ -265,12 +260,8 @@ export default function Home({ onNavigate, capacityStatus, showCapacityStrip }) 
           position: 'absolute', inset: 0,
           background: 'linear-gradient(to right, #0e2c12 0%, #0e2c12 40%, rgba(14,44,18,0.75) 62%, rgba(14,44,18,0.2) 100%)',
         }} />
-        <IslamicStar size={420} opacity={0.07} style={{
-          position: 'absolute', left: '42%', top: '50%',
-          transform: 'translateY(-50%)',
-        }} />
         <div style={{ ...containerStyle, position: 'relative', zIndex: 1, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-          <p style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: 'clamp(22px, 3vw, var(--text-3xl))', color: '#fff', maxWidth: 500, lineHeight: 1.2, margin: '0 0 var(--space-4)', letterSpacing: '-0.02em' }}>
+          <p style={{ fontFamily: 'var(--font-heading)', fontWeight: 'var(--weight-bold)', fontSize: 'clamp(22px, 3vw, var(--text-3xl))', color: '#fff', maxWidth: 500, lineHeight: 1.2, margin: '0 0 var(--space-4)', letterSpacing: '-0.02em' }}>
             "The mosque is the heart of the Muslim community."
           </p>
           <p style={{ color: 'var(--green-200)', fontSize: 'var(--text-sm)', display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -281,15 +272,6 @@ export default function Home({ onNavigate, capacityStatus, showCapacityStrip }) 
 
       {/* Donate CTA */}
       <section style={{ background: 'var(--green-600)', padding: 'var(--space-16) 0', position: 'relative', overflow: 'hidden' }}>
-        {/* Islamic geometric flanking ornaments */}
-        <IslamicStar size={340} opacity={0.1} style={{
-          position: 'absolute', left: -60, top: '50%',
-          transform: 'translateY(-50%)',
-        }} />
-        <IslamicStar size={240} opacity={0.08} style={{
-          position: 'absolute', right: -30, top: '50%',
-          transform: 'translateY(-50%)',
-        }} />
         <div style={{ ...containerStyle, textAlign: 'center', position: 'relative' }}>
           <h2 style={{ color: '#fff', marginBottom: 'var(--space-4)' }}>Every Contribution Keeps Our Doors Open</h2>
           <p style={{ color: 'var(--green-200)', maxWidth: 480, margin: '0 auto var(--space-8)', lineHeight: 1.7 }}>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Heart, Users, Laptop, Calendar, BookOpen, Wrench, MessageCircle, Clock, CheckCircle, TrendingUp } from 'lucide-react';
-import { DMPageIntro, SectionHeading, Chip, Button, Input, Select, Textarea, Badge, containerStyle, IslamicStar } from '../components/shared';
+import { DMPageIntro, SectionHeading, Chip, Button, Input, Select, Textarea, Badge, containerStyle } from '../components/shared';
 
 const CATEGORIES = [
   { key: 'all', label: 'All Roles' },
@@ -186,12 +186,6 @@ export default function Volunteer() {
         position: 'relative',
         overflow: 'hidden',
       }}>
-        <IslamicStar size={320} opacity={0.06} style={{
-          position: 'absolute', right: -50, top: '50%', transform: 'translateY(-50%)',
-        }} />
-        <IslamicStar size={200} opacity={0.05} style={{
-          position: 'absolute', left: -40, top: '50%', transform: 'translateY(-50%)',
-        }} />
         <div style={{ ...containerStyle, position: 'relative' }}>
           <div style={{ textAlign: 'center', marginBottom: 'var(--space-8)' }}>
             <div style={{
@@ -224,7 +218,7 @@ export default function Volunteer() {
                 <Icon size={22} color="var(--gold-300)" style={{ margin: '0 auto var(--space-3)' }} />
                 <div style={{
                   fontSize: 'var(--text-4xl)', fontFamily: 'var(--font-display)',
-                  fontWeight: 900, color: '#fff', lineHeight: 1, letterSpacing: '-0.03em',
+                  fontWeight: 'var(--weight-bold)', color: '#fff', lineHeight: 1, letterSpacing: '-0.03em',
                 }}>{value}</div>
                 <div style={{
                   fontSize: 'var(--text-2xs)', color: 'var(--green-300)',
@@ -282,9 +276,6 @@ export default function Volunteer() {
             position: 'relative',
             overflow: 'hidden',
           }}>
-            <IslamicStar size={220} opacity={0.1} style={{
-              position: 'absolute', right: -40, bottom: -40,
-            }} />
             <div style={{ position: 'relative' }}>
               <div style={{
                 fontSize: 'var(--text-2xs)', fontFamily: 'var(--font-ui)',
