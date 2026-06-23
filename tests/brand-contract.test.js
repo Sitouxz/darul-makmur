@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 const sourceDirectory = new URL('../src/', import.meta.url);
 const indexCss = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8');
 const sharedComponents = readFileSync(new URL('../src/components/shared.jsx', import.meta.url), 'utf8');
+const homePage = readFileSync(new URL('../src/pages/Home.jsx', import.meta.url), 'utf8');
 
 function sourceFiles(directory = sourceDirectory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -58,5 +59,14 @@ describe('Darul Makmur brand contract', () => {
     expect(sharedComponents).toContain('src="/logo.png"');
     expect(sharedComponents).not.toContain('Masjid • Yishun');
     expect(sharedComponents).not.toMatch(/fontWeight:\s*900\b/);
+  });
+
+  it('keeps the home Religious Services copy free from mojibake', () => {
+    expect(homePage).not.toContain('â€”');
+  });
+
+  it('uses teal normal text throughout the sand home story', () => {
+    expect(indexCss).toMatch(/\.dm-home-story-address\s*{[^}]*color:\s*var\(--brand-teal\);/);
+    expect(indexCss).toMatch(/\.dm-home-story-item p\s*{[^}]*color:\s*var\(--brand-teal\);/);
   });
 });
