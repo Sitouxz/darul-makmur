@@ -86,6 +86,16 @@ describe('Darul Makmur brand contract', () => {
     expect(indexCss).toMatch(/\.dm-home-hero-title\s*{[^}]*font-size:\s*clamp/);
   });
 
+  it('keeps mosque imagery structural and un-tinted', () => {
+    const home = readFileSync(new URL('../src/pages/Home.jsx', import.meta.url), 'utf8');
+    const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8');
+
+    expect(home).toContain('https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png');
+    expect(home).not.toMatch(/backgroundImage|linear-gradient|radial-gradient|IslamicStar/);
+    expect(css).not.toMatch(/\.dm-home-hero[^}]*background-image/);
+    expect(css).not.toMatch(/\.dm-home-hero[^}]*linear-gradient/);
+  });
+
   it('rejects all legacy palette aliases and banned literals across production source', () => {
     const sourceWithoutApprovedPaperDefinition = productionSource.replace(/--brand-paper:\s*#FFFFFF;/i, '');
     const legacy = sourceWithoutApprovedPaperDefinition.match(/(?:var\(\s*)?--(?:green|gold|gray|danger|sky|cream)(?:-[\w]+)?(?=\s*[:)])|#(?:fff(?:fff)?|fde8e6|7a5800|c0392b|0e2c12|e0b341|3d2c00|7a1a12)\b|(?:linear|radial|conic)-gradient\s*\(/gi) ?? [];

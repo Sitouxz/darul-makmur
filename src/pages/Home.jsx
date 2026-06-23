@@ -11,6 +11,8 @@ const PROGRAM_IMAGES = {
   p6: 'https://darulmakmur.sg/wp-content/uploads/2025/08/tn-bm2-1.png',
 };
 
+const MOSQUE_HERO_IMAGE = 'https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png';
+
 const WAYFINDING = [
   { key: 'programs', icon: Book, label: 'Programs', desc: 'Classes & events' },
   { key: 'booking', icon: Clock, label: 'Facilities', desc: 'Book a space' },
@@ -88,7 +90,7 @@ function ProgramCard({ program, onNavigate }) {
 export default function Home({ onNavigate }) {
   return (
     <div className="dm-home">
-      <section className="dm-section dm-section--teal dm-home-hero">
+      <section className="dm-section--teal dm-home-hero dm-home-hero--with-image">
         <div className="dm-container dm-home-hero-content">
           <p className="dm-home-welcome">Assalamu'alaikum &amp; Welcome</p>
           <p className="dm-home-mosque-name">Masjid Darul Makmur</p>
@@ -99,6 +101,11 @@ export default function Home({ onNavigate }) {
           </div>
           <p className="dm-home-address"><MapPin size={15} />950 Yishun Ave 2, Singapore 769099</p>
         </div>
+        <img
+          className="dm-home-hero-image"
+          src={MOSQUE_HERO_IMAGE}
+          alt="Masjid Darul Makmur in Yishun"
+        />
       </section>
 
       <section className="dm-section dm-home-wayfinding">

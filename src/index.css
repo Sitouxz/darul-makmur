@@ -257,18 +257,30 @@ footer button:focus-visible {
 
 /* --- Home: editorial identity route --- */
 .dm-home-hero {
-  min-height: 560px;
   display: grid;
-  align-items: center;
-  padding-block: clamp(var(--space-16), 15vw, var(--space-24));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  align-items: stretch;
+  min-height: 580px;
+  padding: 0;
 }
 
 .dm-home-hero-content {
-  max-width: 760px;
+  width: min(100% - 96px, 620px);
+  margin-inline: auto;
+  padding-block: clamp(96px, 12vw, 160px);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+}
+
+.dm-home-hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 580px;
+  object-fit: cover;
+  object-position: 72% center;
 }
 
 .dm-home-welcome,
@@ -635,7 +647,22 @@ footer button:focus-visible {
 }
 
 @media (max-width: 767px) {
-  .dm-home-hero { min-height: 480px; }
+  .dm-home-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .dm-home-hero-content {
+    width: min(100% - 48px, 620px);
+    padding-block: 80px;
+  }
+
+  .dm-home-hero-image {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-position: 72% center;
+  }
 
   .dm-home-wayfinding-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
