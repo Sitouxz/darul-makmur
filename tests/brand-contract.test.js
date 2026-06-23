@@ -6,6 +6,20 @@ const sourceDirectory = new URL('../src/', import.meta.url);
 const indexCss = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8');
 const sharedComponents = readFileSync(new URL('../src/components/shared.jsx', import.meta.url), 'utf8');
 const homePage = readFileSync(new URL('../src/pages/Home.jsx', import.meta.url), 'utf8');
+const interiorPageNames = [
+  'Programs.jsx',
+  'Booking.jsx',
+  'Directory.jsx',
+  'Ustaz.jsx',
+  'Media.jsx',
+  'Capacity.jsx',
+  'Donate.jsx',
+  'Volunteer.jsx',
+];
+const interiorPageSources = interiorPageNames.map((name) => ({
+  name,
+  source: readFileSync(new URL(`../src/pages/${name}`, import.meta.url), 'utf8'),
+}));
 
 function sourceFiles(directory = sourceDirectory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -19,6 +33,21 @@ function sourceFiles(directory = sourceDirectory) {
 const productionSource = sourceFiles().map((file) => readFileSync(file, 'utf8')).join('\n');
 
 describe('Darul Makmur brand contract', () => {
+  it('keeps every interior service page on the approved editorial palette and weights', () => {
+    const forbidden = /var\(--(?:green|gold|gray)-[^)]*\)|var\(--danger\)|#(?:fff(?:fff)?|fde8e6|7a5800|c0392b|0e2c12|e0b341|3d2c00|7a1a12)\b|(?:linear|radial|conic)-gradient\s*\(|fontWeight\s*:\s*['"]?(?:800|900)['"]?|font-weight\s*:\s*['"]?(?:800|900)['"]?/gi;
+    const violations = interiorPageSources.flatMap(({ name, source }) =>
+      [...source.matchAll(forbidden)].map((match) => `${name}: ${match[0]}`),
+    );
+
+    expect(violations).toEqual([]);
+  });
+
+  it('removes the Volunteer impact-dashboard source', () => {
+    const volunteerSource = interiorPageSources.find(({ name }) => name === 'Volunteer.jsx')?.source;
+
+    expect(volunteerSource).not.toMatch(/\bIMPACT_STATS\b|Community contribution/);
+  });
+
   it('defines the approved brand color tokens', () => {
     expect(indexCss).toContain('--brand-teal: #145957;');
     expect(indexCss).toContain('--brand-yellow: #FEB616;');

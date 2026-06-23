@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { Mail, Menu, Phone, X } from 'lucide-react';
 import { PRAYER_TIMES } from '../data';
 
@@ -421,20 +421,22 @@ const blurField = (event) => {
   event.target.style.boxShadow = 'none';
 };
 
-function FieldLabel({ label, required }) {
+function FieldLabel({ label, required, htmlFor }) {
   if (!label) return null;
   return (
-    <label style={fieldLabelStyle}>
-      {label}{required && <span style={{ color: 'var(--brand-teal)', marginLeft: 2 }}>*</span>}
+    <label htmlFor={htmlFor} style={fieldLabelStyle}>
+      {label}{required && <span aria-hidden="true" style={{ color: 'var(--brand-teal)', marginLeft: 2 }}>*</span>}
     </label>
   );
 }
 
 export function Input({ label, value, onChange, placeholder, type = 'text', required }) {
+  const id = useId();
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
-      <FieldLabel label={label} required={required} />
+      <FieldLabel label={label} required={required} htmlFor={id} />
       <input
+        id={id}
         type={type}
         value={value}
         onChange={onChange}
@@ -449,10 +451,12 @@ export function Input({ label, value, onChange, placeholder, type = 'text', requ
 }
 
 export function Textarea({ label, value, onChange, placeholder, rows = 4, required }) {
+  const id = useId();
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
-      <FieldLabel label={label} required={required} />
+      <FieldLabel label={label} required={required} htmlFor={id} />
       <textarea
+        id={id}
         value={value}
         onChange={onChange}
         placeholder={placeholder}
@@ -467,10 +471,12 @@ export function Textarea({ label, value, onChange, placeholder, rows = 4, requir
 }
 
 export function Select({ label, value, onChange, options, required }) {
+  const id = useId();
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
-      <FieldLabel label={label} required={required} />
+      <FieldLabel label={label} required={required} htmlFor={id} />
       <select
+        id={id}
         value={value}
         onChange={onChange}
         required={required}

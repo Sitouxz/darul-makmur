@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Book, Clock, MapPin, DollarSign, Calendar } from 'lucide-react';
-import { SectionHeading, Badge, Button, Input, Modal, DMPageIntro, Chip, containerStyle } from '../components/shared';
+import { Clock, MapPin, DollarSign, Calendar } from 'lucide-react';
+import { Badge, Button, Input, Modal, DMPageIntro, Chip } from '../components/shared';
 import { PROGRAMS } from '../data';
 
 const CATS = ['All', 'Quranic Learning', 'Community', 'Family', 'Youth'];
@@ -17,15 +17,18 @@ const PROGRAM_IMAGES = {
 
 function SeatMeter({ seats, capacity, open }) {
   const pct = Math.round((capacity - seats) / capacity * 100);
-  const barColor = !open ? 'var(--gray-300)' : pct > 90 ? 'var(--danger)' : pct > 70 ? 'var(--gold-300)' : 'var(--green-400)';
+  const barColor = !open || pct > 90
+    ? 'var(--brand-charcoal)'
+    : pct > 70 ? 'var(--brand-yellow)' : 'var(--brand-teal)';
+
   return (
-    <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--text-xs)', color: 'var(--gray-500)', marginBottom: 4 }}>
+    <div className="dm-service-meter">
+      <div className="dm-service-meter-label">
         <span>{open ? `${seats} seats remaining` : 'Registration closed'}</span>
         <span>{pct}% filled</span>
       </div>
-      <div style={{ height: 5, background: 'var(--gray-100)', borderRadius: 3 }}>
-        <div style={{ width: `${pct}%`, height: '100%', background: barColor, borderRadius: 3 }} />
+      <div className="dm-service-meter-track">
+        <div className="dm-service-meter-bar" style={{ width: `${pct}%`, background: barColor }} />
       </div>
     </div>
   );
@@ -34,21 +37,18 @@ function SeatMeter({ seats, capacity, open }) {
 function RegistrationModal({ program, onClose }) {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState({ name: '', email: '', phone: '', pax: '1' });
-  const ref = `MDM-${program.id.toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
-
-  const setField = (k, v) => setForm(f => ({ ...f, [k]: v }));
+  const [ref] = useState(() => `MDM-${program.id.toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`);
+  const setField = (key, value) => setForm((current) => ({ ...current, [key]: value }));
 
   if (step === 3) return (
     <Modal open onClose={onClose} title="Registration Confirmed">
-      <div style={{ textAlign: 'center', padding: 'var(--space-8) 0' }}>
-        <div style={{ fontSize: 48, marginBottom: 'var(--space-4)' }}>✅</div>
-        <h3 style={{ marginBottom: 'var(--space-2)' }}>You're registered!</h3>
-        <p style={{ color: 'var(--gray-500)', marginBottom: 'var(--space-4)' }}>
-          Confirmation sent to <strong>{form.email}</strong>
-        </p>
-        <div style={{ background: 'var(--green-50)', borderRadius: 'var(--radius-md)', padding: 'var(--space-5)', marginBottom: 'var(--space-6)' }}>
-          <div style={{ fontSize: 'var(--text-xs)', color: 'var(--gray-500)', marginBottom: 4 }}>Reference Number</div>
-          <div style={{ fontFamily: 'var(--font-ui)', fontWeight: 'var(--weight-bold)', fontSize: 'var(--text-xl)', color: 'var(--green-700)' }}>{ref}</div>
+      <div className="dm-service-confirmation">
+        <div aria-hidden="true" className="dm-service-confirmation-mark">✓</div>
+        <h3>You&apos;re registered!</h3>
+        <p>Confirmation sent to <strong>{form.email}</strong></p>
+        <div className="dm-service-reference">
+          <span>Reference Number</span>
+          <strong>{ref}</strong>
         </div>
         <Button variant="primary" onClick={onClose}>Done</Button>
       </div>
@@ -57,22 +57,19 @@ function RegistrationModal({ program, onClose }) {
 
   if (step === 2) return (
     <Modal open onClose={onClose} title="Confirm Registration">
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-        <div style={{ background: 'var(--surface-tint)', borderRadius: 'var(--radius-sm)', padding: 'var(--space-4)' }}>
-          <h4 style={{ margin: '0 0 var(--space-2)', fontSize: 'var(--text-base)' }}>{program.title}</h4>
-          <div style={{ fontSize: 'var(--text-sm)', color: 'var(--gray-500)', display: 'flex', flexDirection: 'column', gap: 2 }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><Calendar size={13} />{program.schedule}</span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><MapPin size={13} />{program.venue}</span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><DollarSign size={13} />{program.fee}</span>
-          </div>
+      <div className="dm-service-modal-stack">
+        <div className="dm-service-note">
+          <h4>{program.title}</h4>
+          <p><Calendar size={13} />{program.schedule}</p>
+          <p><MapPin size={13} />{program.venue}</p>
+          <p><DollarSign size={13} />{program.fee}</p>
         </div>
-        {[['Name', form.name], ['Email', form.email], ['Phone', form.phone], ['Participants', form.pax]].map(([k, v]) => (
-          <div key={k} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--text-sm)', padding: '6px 0', borderBottom: '1px solid var(--gray-100)' }}>
-            <span style={{ color: 'var(--gray-500)' }}>{k}</span>
-            <span style={{ fontWeight: 'var(--weight-semibold)', color: 'var(--ink)' }}>{v}</span>
-          </div>
-        ))}
-        <div style={{ display: 'flex', gap: 'var(--space-3)', marginTop: 'var(--space-2)' }}>
+        <dl className="dm-service-summary-list">
+          {[['Name', form.name], ['Email', form.email], ['Phone', form.phone], ['Participants', form.pax]].map(([label, value]) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
+        <div className="dm-service-actions">
           <Button variant="outline" onClick={() => setStep(1)}>Back</Button>
           <Button variant="primary" onClick={() => setStep(3)}>Confirm Registration</Button>
         </div>
@@ -82,18 +79,12 @@ function RegistrationModal({ program, onClose }) {
 
   return (
     <Modal open onClose={onClose} title={`Register: ${program.title}`}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-5)' }}>
-        <Input label="Full Name" value={form.name} onChange={e => setField('name', e.target.value)} placeholder="Your full name" required />
-        <Input label="Email Address" value={form.email} onChange={e => setField('email', e.target.value)} type="email" placeholder="your@email.com" required />
-        <Input label="Phone Number" value={form.phone} onChange={e => setField('phone', e.target.value)} type="tel" placeholder="+65 9XXX XXXX" required />
-        <Input label="Number of Participants" value={form.pax} onChange={e => setField('pax', e.target.value)} type="number" placeholder="1" />
-        <Button
-          variant="primary"
-          onClick={() => setStep(2)}
-          disabled={!form.name || !form.email || !form.phone}
-        >
-          Continue
-        </Button>
+      <div className="dm-service-modal-stack">
+        <Input label="Full Name" value={form.name} onChange={(event) => setField('name', event.target.value)} placeholder="Your full name" required />
+        <Input label="Email Address" value={form.email} onChange={(event) => setField('email', event.target.value)} type="email" placeholder="your@email.com" required />
+        <Input label="Phone Number" value={form.phone} onChange={(event) => setField('phone', event.target.value)} type="tel" placeholder="+65 9XXX XXXX" required />
+        <Input label="Number of Participants" value={form.pax} onChange={(event) => setField('pax', event.target.value)} type="number" placeholder="1" />
+        <Button variant="primary" onClick={() => setStep(2)} disabled={!form.name || !form.email || !form.phone}>Continue</Button>
       </div>
     </Modal>
   );
@@ -102,8 +93,7 @@ function RegistrationModal({ program, onClose }) {
 export default function Programs() {
   const [cat, setCat] = useState('All');
   const [registering, setRegistering] = useState(null);
-
-  const filtered = cat === 'All' ? PROGRAMS : PROGRAMS.filter(p => p.cats.includes(cat));
+  const filtered = cat === 'All' ? PROGRAMS : PROGRAMS.filter((program) => program.cats.includes(cat));
 
   return (
     <div>
@@ -115,83 +105,45 @@ export default function Programs() {
         bgPosition="right center"
       />
 
-      <section style={{ padding: 'var(--space-12) 0 var(--space-16)', background: '#fff' }}>
-        <div style={containerStyle}>
-          {/* Filter chips */}
-          <div style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap', marginBottom: 'var(--space-8)' }}>
-            {CATS.map(c => (
-              <Chip key={c} active={cat === c} onClick={() => setCat(c)}>{c}</Chip>
+      <section className="dm-section dm-service-page">
+        <div className="dm-container">
+          <div className="dm-service-toolbar" aria-label="Filter programs">
+            {CATS.map((category) => (
+              <Chip key={category} active={cat === category} onClick={() => setCat(category)}>{category}</Chip>
             ))}
           </div>
 
-          {/* Program grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: 'var(--space-6)' }}>
-            {filtered.map(program => (
-              <div key={program.id} style={{
-                background: '#fff',
-                border: '1px solid var(--gray-100)',
-                borderRadius: 'var(--radius-md)',
-                overflow: 'hidden',
-                boxShadow: 'var(--shadow-sm)',
-                display: 'flex',
-                flexDirection: 'column',
-              }}>
-                {/* Image area — real thumbnail if available, fallback to placeholder */}
-                <div style={{ height: 200, overflow: 'hidden', position: 'relative', background: 'var(--green-50)' }}>
-                  {PROGRAM_IMAGES[program.id] ? (
-                    <img
-                      src={PROGRAM_IMAGES[program.id]}
-                      alt={program.title}
-                      style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', display: 'block' }}
-                    />
-                  ) : (
-                    <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg, var(--green-50) 0%, var(--green-100) 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <Book size={48} color="var(--green-300)" />
-                    </div>
-                  )}
-                </div>
-
-                <div style={{ padding: 'var(--space-5)', flex: 1, display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
-                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                    {program.cats.map(c => <Badge key={c}>{c}</Badge>)}
+          <div className="dm-service-card-grid dm-service-card-grid--programs">
+            {filtered.map((program) => (
+              <article key={program.id} className="dm-service-card dm-service-program-card">
+                <img className="dm-media dm-service-program-media" src={PROGRAM_IMAGES[program.id]} alt={program.title} />
+                <div className="dm-service-card-body">
+                  <div className="dm-service-badges">
+                    {program.cats.map((category) => <Badge key={category}>{category}</Badge>)}
                     {!program.open && <Badge variant="full">Registration Closed</Badge>}
                   </div>
-
-                  <h3 style={{ margin: 0, fontSize: 'var(--text-xl)', lineHeight: 1.3 }}>{program.title}</h3>
-                  <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--gray-500)', lineHeight: 1.6 }}>{program.excerpt}</p>
-
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-2)', fontSize: 'var(--text-xs)', color: 'var(--gray-500)' }}>
-                    <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><Clock size={12} />{program.schedule}</span>
-                    <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><MapPin size={12} />{program.venue}</span>
-                    <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><DollarSign size={12} />{program.fee}</span>
-                    <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><Calendar size={12} />Starts {program.starts}</span>
+                  <h3>{program.title}</h3>
+                  <p className="dm-service-copy">{program.excerpt}</p>
+                  <div className="dm-service-detail-grid">
+                    <span><Clock size={12} />{program.schedule}</span>
+                    <span><MapPin size={12} />{program.venue}</span>
+                    <span><DollarSign size={12} />{program.fee}</span>
+                    <span><Calendar size={12} />Starts {program.starts}</span>
                   </div>
-
                   <SeatMeter seats={program.seats} capacity={program.capacity} open={program.open} />
-
-                  <Button
-                    variant={program.open ? 'primary' : 'outline'}
-                    style={{ marginTop: 'auto' }}
-                    onClick={() => setRegistering(program)}
-                  >
+                  <Button variant={program.open ? 'primary' : 'outline'} style={{ marginTop: 'auto' }} onClick={() => setRegistering(program)}>
                     {program.open ? 'Register Now' : 'Join Waitlist'}
                   </Button>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
 
-          {filtered.length === 0 && (
-            <div style={{ textAlign: 'center', padding: 'var(--space-20)', color: 'var(--gray-400)' }}>
-              No programs in this category right now. Check back soon.
-            </div>
-          )}
+          {filtered.length === 0 && <p className="dm-service-empty">No programs in this category right now. Check back soon.</p>}
         </div>
       </section>
 
-      {registering && (
-        <RegistrationModal program={registering} onClose={() => setRegistering(null)} />
-      )}
+      {registering && <RegistrationModal program={registering} onClose={() => setRegistering(null)} />}
     </div>
   );
 }

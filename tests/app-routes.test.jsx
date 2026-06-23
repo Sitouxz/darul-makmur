@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../src/App';
 
 const routes = [
@@ -24,6 +24,18 @@ function renderAt(path) {
 }
 
 const renderRoute = renderAt;
+
+function completeVolunteerForm() {
+  fireEvent.change(screen.getByPlaceholderText('Ahmad bin Abdullah'), { target: { value: 'Ahmad' } });
+  fireEvent.change(screen.getByPlaceholderText('ahmad@email.com'), { target: { value: 'ahmad@example.com' } });
+  fireEvent.change(screen.getByDisplayValue('Select a category...'), { target: { value: 'tech' } });
+  fireEvent.change(screen.getByDisplayValue('Select your availability...'), { target: { value: 'weekly' } });
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.stubGlobal('scrollTo', vi.fn());
+});
 
 describe('app routes', () => {
   it.each(routes)('renders %s with its named H1', (path, heading) => {
@@ -58,5 +70,96 @@ describe('app routes', () => {
     renderRoute('/');
     expect(screen.getAllByRole('img', { name: 'Masjid Darul Makmur' })).toHaveLength(1);
     expect(screen.queryByText('Masjid • Yishun')).not.toBeInTheDocument();
+  });
+  it('filters programs to Youth without retaining Quran Recitation', () => {
+    renderAt('/programs');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Youth' }));
+
+    expect(screen.getByText('Youth Futsal Tournament')).toBeInTheDocument();
+    expect(screen.queryByText('Quran Recitation for Adults')).not.toBeInTheDocument();
+  });
+
+  it('retains the Zakat purpose description when selected for donation', () => {
+    renderAt('/donate');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Zakat', exact: true }));
+
+    expect(screen.getByText('Fulfil your annual zakat obligation. Distributed to eligible recipients by MUIS.')).toBeInTheDocument();
+  });
+
+  it('publishes Zakat selection state to assistive technology', () => {
+    renderAt('/donate');
+
+    const zakat = screen.getByRole('button', { name: 'Zakat', exact: true });
+    expect(zakat).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.click(zakat);
+
+    expect(zakat).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('publishes selected booking date and session state to assistive technology', () => {
+    renderAt('/booking');
+
+    const functionHall = screen.getByRole('heading', { level: 3, name: 'Function Hall' }).closest('article');
+    expect(functionHall).not.toBeNull();
+    fireEvent.click(within(functionHall).getByRole('button', { name: 'Check Availability' }));
+
+    const date = screen.getByRole('button', { name: 'Fri, 12 Jun', exact: true });
+    expect(date).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(date);
+    expect(date).toHaveAttribute('aria-pressed', 'true');
+
+    const afternoon = screen.getByRole('button', { name: 'Select Afternoon session, 1:00 PM – 5:00 PM', exact: true });
+    expect(afternoon).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(afternoon);
+    expect(afternoon).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('announces unavailable booking sessions by their visible status and time', () => {
+    renderAt('/booking');
+
+    const functionHall = screen.getByRole('heading', { level: 3, name: 'Function Hall' }).closest('article');
+    expect(functionHall).not.toBeNull();
+    fireEvent.click(within(functionHall).getByRole('button', { name: 'Check Availability' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Fri, 12 Jun', exact: true }));
+
+    expect(screen.getByRole('button', { name: 'Booked session, Morning, 8:00 AM – 12:00 PM', exact: true })).toBeDisabled();
+  });
+
+  it('associates Volunteer labels with its input, select, and textarea controls', () => {
+    renderAt('/volunteer');
+
+    expect(screen.getByLabelText('Full Name*', { exact: true })).toBeInTheDocument();
+    expect(screen.getByLabelText('Volunteer Category*', { exact: true })).toBeInTheDocument();
+    expect(screen.getByLabelText('Tell Us About Yourself')).toBeInTheDocument();
+  });
+
+  it('keeps Volunteer on the form and shows its existing error after a non-ok submission response', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({ message: 'Temporary failure' }), {
+      status: 500,
+      headers: { 'content-type': 'application/json' },
+    })));
+    renderAt('/volunteer');
+    completeVolunteerForm();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Submit Volunteer Interest' }));
+
+    expect(await screen.findByText(/JazakAllah Khair!|Submission failed\. Please try again or contact us directly\./)).toHaveTextContent('Submission failed. Please try again or contact us directly.');
+    expect(screen.queryByText('JazakAllah Khair!')).not.toBeInTheDocument();
+  });
+
+  it('shows Volunteer success after an ok submission response', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({ accepted: true }), {
+      status: 200,
+      headers: { 'content-type': 'application/json' },
+    })));
+    renderAt('/volunteer');
+    completeVolunteerForm();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Submit Volunteer Interest' }));
+
+    expect(await screen.findByText('JazakAllah Khair!')).toBeInTheDocument();
   });
 });
