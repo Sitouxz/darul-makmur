@@ -74,6 +74,7 @@ describe('app routes', () => {
     const image = screen.getByRole('img', { name: 'Masjid Darul Makmur in Yishun' });
 
     expect(hero).toHaveClass('dm-home-hero--with-image');
+    expect(image).toHaveClass('dm-home-hero-image');
     expect(image).toHaveAttribute(
       'src',
       'https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png',
