@@ -1,10 +1,10 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../src/App';
 
 const routes = [
-  ['/', 'Masjid Darul Makmur'],
+  ['/', 'A Home for Spiritual Growth'],
   ['/programs', 'Programs & Classes'],
   ['/booking', 'Facility Booking'],
   ['/directory', 'Local Directory'],
@@ -57,7 +57,8 @@ describe('app routes', () => {
 
     const hero = document.querySelector('.dm-home-hero');
     expect(hero).toBeInTheDocument();
-    expect(within(hero).getByText('A Home for Spiritual Growth')).toBeInTheDocument();
+    expect(within(hero).getByRole('heading', { level: 1, name: 'A Home for Spiritual Growth' })).toBeInTheDocument();
+    expect(within(hero).getByText('Masjid Darul Makmur')).toBeInTheDocument();
     expect(within(hero).getByRole('button', { name: 'View Programs' })).toBeInTheDocument();
     expect(within(hero).getByRole('button', { name: 'Donate' })).toBeInTheDocument();
 
@@ -74,10 +75,55 @@ describe('app routes', () => {
   it('filters programs to Youth without retaining Quran Recitation', () => {
     renderAt('/programs');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Youth' }));
+    const youth = screen.getByRole('button', { name: 'Youth' });
+    expect(youth).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(youth);
 
     expect(screen.getByText('Youth Futsal Tournament')).toBeInTheDocument();
     expect(screen.queryByText('Quran Recitation for Adults')).not.toBeInTheDocument();
+    expect(youth).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('publishes Ustaz tab, panel, and accordion answer relationships', () => {
+    renderAt('/ustaz');
+
+    const tablist = screen.getByRole('tablist');
+    const ask = within(tablist).getByRole('tab', { name: 'Ask a Question' });
+    const answered = within(tablist).getByRole('tab', { name: 'Answered Questions' });
+    expect(ask).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tabpanel', { name: 'Ask a Question' })).toHaveAttribute('id', ask.getAttribute('aria-controls'));
+
+    fireEvent.click(answered);
+    expect(answered).toHaveAttribute('aria-selected', 'true');
+    const question = 'Is it permissible to miss Friday prayers due to work?';
+    const trigger = screen.getByRole('button', { name: question });
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('region', { name: question })).toHaveAttribute('id', trigger.getAttribute('aria-controls'));
+  });
+
+  it('keeps program registration in an accessible focus-managed dialog', async () => {
+    renderAt('/programs');
+
+    const program = screen.getByRole('heading', { level: 3, name: 'Quran Recitation for Adults' }).closest('article');
+    const trigger = within(program).getByRole('button', { name: 'Register Now' });
+    trigger.focus();
+    fireEvent.click(trigger);
+
+    const dialog = await screen.findByRole('dialog', { name: 'Register: Quran Recitation for Adults' });
+    await waitFor(() => expect(dialog).toHaveFocus());
+    const close = within(dialog).getByRole('button', { name: 'Close dialog' });
+    fireEvent.keyDown(dialog, { key: 'Tab' });
+    expect(close).toHaveFocus();
+    within(dialog).getByRole('button', { name: 'Continue' }).focus();
+    fireEvent.keyDown(dialog, { key: 'Tab' });
+    expect(close).toHaveFocus();
+
+    fireEvent.keyDown(close, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
   });
 
   it('retains the Zakat purpose description when selected for donation', () => {

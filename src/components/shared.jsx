@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Mail, Menu, Phone, X } from 'lucide-react';
 import { PRAYER_TIMES } from '../data';
 
@@ -412,7 +412,7 @@ const fieldStyle = {
 };
 
 const focusField = (event) => {
-  event.target.style.borderColor = 'var(--brand-yellow)';
+  event.target.style.borderColor = 'var(--brand-teal)';
   event.target.style.boxShadow = 'var(--shadow-focus)';
 };
 
@@ -493,9 +493,11 @@ export function Select({ label, value, onChange, options, required }) {
 }
 
 /* ---- Tabs ---- */
-export function Tabs({ tabs, active, onChange }) {
+export function Tabs({ tabs, active, onChange, idBase, label = 'Page sections' }) {
+  const generatedId = useId().replaceAll(':', '');
+  const baseId = idBase || `dm-tabs-${generatedId}`;
   return (
-    <div style={{
+    <div role="tablist" aria-label={label} style={{
       display: 'flex',
       gap: 0,
       borderBottom: '2px solid rgba(91, 89, 90, 0.16)',
@@ -504,6 +506,11 @@ export function Tabs({ tabs, active, onChange }) {
       {tabs.map((tab) => (
         <button
           key={tab.key}
+          type="button"
+          role="tab"
+          id={`${baseId}-tab-${tab.key}`}
+          aria-selected={active === tab.key}
+          aria-controls={`${baseId}-panel-${tab.key}`}
           onClick={() => onChange(tab.key)}
           style={{
             background: 'transparent',
@@ -531,6 +538,8 @@ export function Tabs({ tabs, active, onChange }) {
 export function Chip({ children, active, onClick }) {
   return (
     <button
+      type="button"
+      aria-pressed={active}
       onClick={onClick}
       style={{
         padding: '6px 14px',
@@ -552,7 +561,53 @@ export function Chip({ children, active, onClick }) {
 
 /* ---- Modal ---- */
 export function Modal({ open, onClose, title, children, width = 560 }) {
+  const dialogRef = useRef(null);
+  const previousFocusRef = useRef(null);
+  const titleId = useId();
+
+  useEffect(() => {
+    if (!open) return undefined;
+
+    previousFocusRef.current = document.activeElement;
+    dialogRef.current?.focus();
+
+    return () => {
+      const previousFocus = previousFocusRef.current;
+      if (previousFocus instanceof HTMLElement && document.contains(previousFocus)) previousFocus.focus();
+    };
+  }, [open]);
+
   if (!open) return null;
+
+  const handleKeyDown = (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      onClose();
+      return;
+    }
+
+    if (event.key !== 'Tab') return;
+
+    const focusable = [...(dialogRef.current?.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])') ?? [])];
+    if (focusable.length === 0) {
+      event.preventDefault();
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (document.activeElement === dialogRef.current) {
+      event.preventDefault();
+      first.focus();
+    } else if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
   return (
     <div
       onClick={onClose}
@@ -564,7 +619,13 @@ export function Modal({ open, onClose, title, children, width = 560 }) {
       }}
     >
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
         onClick={(event) => event.stopPropagation()}
+        onKeyDown={handleKeyDown}
         style={{
           background: 'var(--brand-paper)',
           borderRadius: 'var(--radius-md)',
@@ -580,7 +641,7 @@ export function Modal({ open, onClose, title, children, width = 560 }) {
           padding: 'var(--space-6)',
           borderBottom: '1px solid rgba(91, 89, 90, 0.16)',
         }}>
-          <h3 style={{ margin: 0, fontSize: 'var(--text-xl)' }}>{title}</h3>
+          <h3 id={titleId} style={{ margin: 0, fontSize: 'var(--text-xl)' }}>{title}</h3>
           <button
             onClick={onClose}
             aria-label="Close dialog"

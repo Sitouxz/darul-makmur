@@ -91,8 +91,8 @@ export default function Home({ onNavigate }) {
       <section className="dm-section dm-section--teal dm-home-hero">
         <div className="dm-container dm-home-hero-content">
           <p className="dm-home-welcome">Assalamu'alaikum &amp; Welcome</p>
-          <h1>Masjid Darul Makmur</h1>
-          <p className="dm-home-tagline">A Home for Spiritual Growth</p>
+          <p className="dm-home-mosque-name">Masjid Darul Makmur</p>
+          <h1 className="dm-home-hero-title">A Home for Spiritual Growth</h1>
           <div className="dm-home-hero-actions">
             <Button variant="white" size="lg" onClick={() => onNavigate('programs')}>View Programs</Button>
             <Button variant="white-outline" size="lg" onClick={() => onNavigate('donate')}>Donate</Button>

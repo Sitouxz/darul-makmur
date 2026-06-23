@@ -14,6 +14,8 @@ const TOPICS = [
   { value: 'other', label: 'Other' },
 ];
 
+const USTAZ_TABS_ID = 'ustaz-service-tabs';
+
 function AskForm() {
   const [form, setForm] = useState({ name: '', email: '', topic: '', question: '' });
   const [submitted, setSubmitted] = useState(false);
@@ -55,14 +57,25 @@ function QAAccordion() {
       <div className="dm-service-accordion">
         {ANSWERED_QA.map((answer) => (
           <article key={answer.id} className="dm-service-accordion-item" data-open={open === answer.id}>
-            <button type="button" onClick={() => setOpen(open === answer.id ? null : answer.id)}>
+            <button
+              type="button"
+              id={`ustaz-answer-trigger-${answer.id}`}
+              aria-label={answer.question}
+              aria-expanded={open === answer.id}
+              aria-controls={`ustaz-answer-panel-${answer.id}`}
+              onClick={() => setOpen(open === answer.id ? null : answer.id)}
+            >
               <span>
                 <strong>{answer.question}</strong>
                 <span className="dm-service-badges"><Badge>{answer.category}</Badge><small>{answer.date}</small></span>
               </span>
               {open === answer.id ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
             </button>
-            {open === answer.id && <p>{answer.answer}</p>}
+            {open === answer.id && (
+              <div id={`ustaz-answer-panel-${answer.id}`} role="region" aria-labelledby={`ustaz-answer-trigger-${answer.id}`}>
+                <p>{answer.answer}</p>
+              </div>
+            )}
           </article>
         ))}
       </div>
@@ -99,10 +112,12 @@ export default function Ustaz() {
       <DMPageIntro eyebrow="Seek Knowledge" title="Ask an Ustaz" lede="Have a question about Islam, family matters, or religious obligations? Our qualified asatizah are here to help." image="https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png" bgPosition="center 30%" />
       <section className="dm-section dm-service-page">
         <div className="dm-container">
-          <Tabs tabs={[{ key: 'ask', label: 'Ask a Question' }, { key: 'answered', label: 'Answered Questions' }, { key: 'directory', label: 'Find an Ustaz' }]} active={tab} onChange={setTab} />
-          {tab === 'ask' && <AskForm />}
-          {tab === 'answered' && <QAAccordion />}
-          {tab === 'directory' && <AsatizahDirectory />}
+          <Tabs idBase={USTAZ_TABS_ID} label="Ask an Ustaz sections" tabs={[{ key: 'ask', label: 'Ask a Question' }, { key: 'answered', label: 'Answered Questions' }, { key: 'directory', label: 'Find an Ustaz' }]} active={tab} onChange={setTab} />
+          <div id={`${USTAZ_TABS_ID}-panel-${tab}`} role="tabpanel" aria-labelledby={`${USTAZ_TABS_ID}-tab-${tab}`}>
+            {tab === 'ask' && <AskForm />}
+            {tab === 'answered' && <QAAccordion />}
+            {tab === 'directory' && <AsatizahDirectory />}
+          </div>
         </div>
       </section>
     </div>

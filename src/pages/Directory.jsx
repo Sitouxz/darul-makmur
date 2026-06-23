@@ -4,6 +4,7 @@ import { Badge, Chip, Tabs, DMPageIntro } from '../components/shared';
 import { EATERIES, POIS } from '../data';
 
 const CUISINES = ['All', 'Malay', 'Indian Muslim', 'Middle Eastern', 'Japanese', 'Mixed'];
+const DIRECTORY_TABS_ID = 'directory-tabs';
 
 function MapPlaceholder() {
   return (
@@ -35,8 +36,8 @@ export default function Directory() {
 
       <section className="dm-section dm-service-page">
         <div className="dm-container">
-          <Tabs tabs={[{ key: 'eateries', label: 'Halal Eateries' }, { key: 'poi', label: 'Places of Interest' }]} active={tab} onChange={setTab} />
-          <div className="dm-service-directory-layout">
+          <Tabs idBase={DIRECTORY_TABS_ID} label="Directory sections" tabs={[{ key: 'eateries', label: 'Halal Eateries' }, { key: 'poi', label: 'Places of Interest' }]} active={tab} onChange={setTab} />
+          <div id={`${DIRECTORY_TABS_ID}-panel-${tab}`} role="tabpanel" aria-labelledby={`${DIRECTORY_TABS_ID}-tab-${tab}`} className="dm-service-directory-layout">
             <div>
               {tab === 'eateries' && (
                 <div className="dm-service-toolbar" aria-label="Filter eateries">

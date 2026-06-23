@@ -64,9 +64,6 @@ describe('Darul Makmur brand contract', () => {
   });
 
   it('keeps temporary dark-band and full-capacity pairings readable', () => {
-    expect(indexCss).toContain('--green-200: var(--brand-cream);');
-    expect(indexCss).toContain('--green-300: var(--brand-sand);');
-    expect(indexCss).toContain('--danger: var(--brand-charcoal);');
     expect(sharedComponents).toContain("dot: 'var(--brand-yellow)'");
     expect(sharedComponents).toContain("bg: 'var(--brand-charcoal)'");
     expect(sharedComponents).toContain("text: 'var(--brand-paper)'");
@@ -75,6 +72,25 @@ describe('Darul Makmur brand contract', () => {
   it('uses teal text on shared yellow status and action controls', () => {
     expect(sharedComponents).toMatch(/filling:\s*{[\s\S]*?bg:\s*'var\(--brand-yellow\)',\s*text:\s*'var\(--brand-teal\)'/);
     expect(sharedComponents).toMatch(/gold:\s*{\s*background:\s*'var\(--brand-yellow\)',\s*color:\s*'var\(--brand-teal\)'/);
+  });
+
+  it('uses a teal focus ring on light surfaces and yellow inside teal bands', () => {
+    expect(indexCss).toContain('--focus-ring: var(--brand-teal);');
+    expect(indexCss).toMatch(/\.dm-section--teal button:focus-visible,[\s\S]*?outline-color:\s*var\(--brand-yellow\);/);
+  });
+
+  it('promotes the existing home tagline as the centred hero H1', () => {
+    expect(homePage).toContain('<h1 className="dm-home-hero-title">A Home for Spiritual Growth</h1>');
+    expect(homePage).toContain('<p className="dm-home-mosque-name">Masjid Darul Makmur</p>');
+    expect(indexCss).toMatch(/\.dm-home-hero-content\s*{[^}]*align-items:\s*center;/);
+    expect(indexCss).toMatch(/\.dm-home-hero-title\s*{[^}]*font-size:\s*clamp/);
+  });
+
+  it('rejects all legacy palette aliases and banned literals across production source', () => {
+    const sourceWithoutApprovedPaperDefinition = productionSource.replace(/--brand-paper:\s*#FFFFFF;/i, '');
+    const legacy = sourceWithoutApprovedPaperDefinition.match(/(?:var\(\s*)?--(?:green|gold|gray|danger|sky|cream)(?:-[\w]+)?(?=\s*[:)])|#(?:fff(?:fff)?|fde8e6|7a5800|c0392b|0e2c12|e0b341|3d2c00|7a1a12)\b|(?:linear|radial|conic)-gradient\s*\(/gi) ?? [];
+
+    expect(legacy).toEqual([]);
   });
 
   it('rejects extra-bold CSS and JSX font weights in production source', () => {
