@@ -94,6 +94,8 @@ describe('Darul Makmur brand contract', () => {
     expect(home).not.toMatch(/backgroundImage|linear-gradient|radial-gradient|IslamicStar/);
     expect(css).not.toMatch(/\.dm-home-hero[^}]*background-image/);
     expect(css).not.toMatch(/\.dm-home-hero[^}]*linear-gradient/);
+    expect(css).toMatch(/\.dm-home-hero-content\s*{[^}]*width:\s*min\(100%, 620px\);/);
+    expect(css).toMatch(/@media \(max-width: 1023px\) \{[\s\S]*?\.dm-home-hero\s*{[^}]*grid-template-columns:\s*1fr;[^}]*min-height:\s*0;/);
   });
 
   it('rejects all legacy palette aliases and banned literals across production source', () => {

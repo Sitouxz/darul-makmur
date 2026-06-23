@@ -265,7 +265,7 @@ footer button:focus-visible {
 }
 
 .dm-home-hero-content {
-  width: min(100% - 96px, 620px);
+  width: min(100%, 620px);
   margin-inline: auto;
   padding-block: clamp(96px, 12vw, 160px);
   display: flex;
@@ -633,6 +633,18 @@ footer button:focus-visible {
 }
 
 @media (max-width: 1023px) {
+  .dm-home-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .dm-home-hero-image {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-position: 72% center;
+  }
+
   .dm-home-wayfinding-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
   .dm-home-wayfinding-action:nth-child(4) { border-left: 0; }
@@ -647,21 +659,9 @@ footer button:focus-visible {
 }
 
 @media (max-width: 767px) {
-  .dm-home-hero {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-
   .dm-home-hero-content {
-    width: min(100% - 48px, 620px);
+    width: min(100%, 620px);
     padding-block: 80px;
-  }
-
-  .dm-home-hero-image {
-    min-height: 0;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-position: 72% center;
   }
 
   .dm-home-wayfinding-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

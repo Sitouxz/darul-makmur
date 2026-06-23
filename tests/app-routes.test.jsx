@@ -71,7 +71,7 @@ describe('app routes', () => {
     renderRoute('/');
 
     const hero = document.querySelector('.dm-home-hero');
-    const image = screen.getByRole('img', { name: 'Masjid Darul Makmur in Yishun' });
+    const image = within(hero).getByRole('img', { name: 'Masjid Darul Makmur in Yishun' });
 
     expect(hero).toHaveClass('dm-home-hero--with-image');
     expect(image).toHaveClass('dm-home-hero-image');
