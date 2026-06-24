@@ -79,10 +79,13 @@ describe('Darul Makmur brand contract', () => {
     expect(indexCss).toMatch(/\.dm-section--teal button:focus-visible,[\s\S]*?outline-color:\s*var\(--brand-yellow\);/);
   });
 
-  it('promotes the existing home tagline as the centred hero H1', () => {
+  it('anchors the existing home tagline in a layered editorial hero', () => {
     expect(homePage).toContain('<h1 className="dm-home-hero-title">A Home for Spiritual Growth</h1>');
     expect(homePage).toContain('<p className="dm-home-mosque-name">Masjid Darul Makmur</p>');
-    expect(indexCss).toMatch(/\.dm-home-hero-content\s*{[^}]*align-items:\s*center;/);
+    expect(indexCss).toMatch(/\.dm-home-hero\s*{[^}]*position:\s*relative;[^}]*isolation:\s*isolate;/);
+    expect(indexCss).toMatch(/\.dm-home-hero::after\s*{[^}]*background:\s*var\(--brand-sand\);/);
+    expect(indexCss).toMatch(/\.dm-home-hero-content\s*{[^}]*align-items:\s*flex-start;[^}]*text-align:\s*left;/);
+    expect(indexCss).toMatch(/\.dm-home-hero-image\s*{[^}]*border:\s*clamp\([^;]*var\(--brand-cream\);/);
     expect(indexCss).toMatch(/\.dm-home-hero-title\s*{[^}]*font-size:\s*clamp/);
   });
 
