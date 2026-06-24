@@ -257,14 +257,11 @@ footer button:focus-visible {
 
 /* --- Home: editorial identity route --- */
 .dm-home-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(480px, 0.9fr);
-  column-gap: clamp(40px, 6vw, 120px);
-  align-items: center;
+  display: block;
   position: relative;
   isolation: isolate;
-  min-height: 660px;
-  padding: clamp(40px, 4vw, 72px) clamp(32px, 6vw, 120px) 0;
+  min-height: 680px;
+  padding: 0 clamp(32px, 6vw, 120px);
   overflow: hidden;
 }
 
@@ -273,8 +270,8 @@ footer button:focus-visible {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 38%;
-  height: 66%;
+  width: 48%;
+  height: 64%;
   background: var(--brand-sand);
   z-index: 0;
 }
@@ -282,7 +279,7 @@ footer button:focus-visible {
 .dm-home-hero-content {
   width: min(100%, 620px);
   margin: 0 0 0 clamp(24px, 4vw, 96px);
-  padding-block: clamp(80px, 9vw, 128px);
+  padding-block: clamp(112px, 11vw, 160px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -293,15 +290,14 @@ footer button:focus-visible {
 
 .dm-home-hero-image {
   display: block;
-  width: 100%;
-  height: min(600px, 46vw);
-  min-height: 500px;
-  align-self: end;
-  margin-top: clamp(24px, 4vw, 64px);
-  border: clamp(8px, 1vw, 14px) solid var(--brand-cream);
-  object-fit: cover;
-  object-position: 62% center;
-  position: relative;
+  position: absolute;
+  right: clamp(-48px, 1vw, 24px);
+  bottom: 0;
+  width: clamp(720px, 55vw, 1180px);
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  border: 0;
   z-index: 1;
 }
 
@@ -656,6 +652,7 @@ footer button:focus-visible {
 
 @media (max-width: 1023px) {
   .dm-home-hero {
+    display: grid;
     grid-template-columns: 1fr;
     column-gap: 0;
     min-height: 0;
@@ -675,13 +672,16 @@ footer button:focus-visible {
   }
 
   .dm-home-hero-image {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
     min-height: 0;
     height: auto;
     align-self: auto;
     margin-top: 0;
     border: 0;
-    aspect-ratio: 16 / 10;
-    object-position: 72% center;
+    background: var(--brand-sand);
   }
 
   .dm-home-hero-actions,

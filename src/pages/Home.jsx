@@ -11,7 +11,7 @@ const PROGRAM_IMAGES = {
   p6: 'https://darulmakmur.sg/wp-content/uploads/2025/08/tn-bm2-1.png',
 };
 
-const MOSQUE_HERO_IMAGE = 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Masjid_Darul_Makmur_main_facade.jpg/1280px-Masjid_Darul_Makmur_main_facade.jpg';
+const MOSQUE_HERO_IMAGE = '/images/darul-makmur-mosque-cutout.png';
 
 const WAYFINDING = [
   { key: 'programs', icon: Book, label: 'Programs', desc: 'Classes & events' },
@@ -104,8 +104,7 @@ export default function Home({ onNavigate }) {
         <img
           className="dm-home-hero-image"
           src={MOSQUE_HERO_IMAGE}
-          alt="Exterior of Masjid Darul Makmur in Yishun"
-          title="Photo: Muhammad Adrian — CC BY 2.0 via Wikimedia Commons"
+          alt="Architectural cutout of Masjid Darul Makmur in Yishun"
         />
       </section>
 

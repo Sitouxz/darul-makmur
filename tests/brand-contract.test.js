@@ -85,7 +85,7 @@ describe('Darul Makmur brand contract', () => {
     expect(indexCss).toMatch(/\.dm-home-hero\s*{[^}]*position:\s*relative;[^}]*isolation:\s*isolate;/);
     expect(indexCss).toMatch(/\.dm-home-hero::after\s*{[^}]*background:\s*var\(--brand-sand\);/);
     expect(indexCss).toMatch(/\.dm-home-hero-content\s*{[^}]*align-items:\s*flex-start;[^}]*text-align:\s*left;/);
-    expect(indexCss).toMatch(/\.dm-home-hero-image\s*{[^}]*border:\s*clamp\([^;]*var\(--brand-cream\);/);
+    expect(indexCss).toMatch(/\.dm-home-hero-image\s*{[^}]*position:\s*absolute;[^}]*width:\s*clamp\(720px, 55vw, 1180px\);/);
     expect(indexCss).toMatch(/\.dm-home-hero-title\s*{[^}]*font-size:\s*clamp/);
   });
 
@@ -93,13 +93,13 @@ describe('Darul Makmur brand contract', () => {
     const home = readFileSync(new URL('../src/pages/Home.jsx', import.meta.url), 'utf8');
     const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8');
 
-    expect(home).toContain('https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Masjid_Darul_Makmur_main_facade.jpg/1280px-Masjid_Darul_Makmur_main_facade.jpg');
-    expect(home).toContain('Photo: Muhammad Adrian — CC BY 2.0 via Wikimedia Commons');
+    expect(home).toContain('/images/darul-makmur-mosque-cutout.png');
+    expect(home).not.toContain('Wikimedia Commons');
     expect(home).not.toMatch(/backgroundImage|linear-gradient|radial-gradient|IslamicStar/);
     expect(css).not.toMatch(/\.dm-home-hero[^}]*background-image/);
     expect(css).not.toMatch(/\.dm-home-hero[^}]*linear-gradient/);
     expect(css).toMatch(/\.dm-home-hero-content\s*{[^}]*width:\s*min\(100%, 620px\);/);
-    expect(css).toMatch(/\.dm-home-hero-image\s*{[^}]*object-position:\s*62%\s+center;/);
+    expect(css).toMatch(/\.dm-home-hero-image\s*{[^}]*position:\s*absolute;[^}]*width:\s*clamp\(720px, 55vw, 1180px\);/);
     expect(css).toMatch(/@media \(max-width: 1023px\) \{[\s\S]*?\.dm-home-hero\s*{[^}]*grid-template-columns:\s*1fr;[^}]*min-height:\s*0;/);
   });
 
