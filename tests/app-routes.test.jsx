@@ -71,14 +71,15 @@ describe('app routes', () => {
     renderRoute('/');
 
     const hero = document.querySelector('.dm-home-hero');
-    const image = within(hero).getByRole('img', { name: 'Masjid Darul Makmur in Yishun' });
+    const image = within(hero).getByRole('img', { name: 'Exterior of Masjid Darul Makmur in Yishun' });
 
     expect(hero).toHaveClass('dm-home-hero--with-image');
     expect(image).toHaveClass('dm-home-hero-image');
     expect(image).toHaveAttribute(
       'src',
-      'https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Masjid_Darul_Makmur_main_facade.jpg/1280px-Masjid_Darul_Makmur_main_facade.jpg',
     );
+    expect(image).toHaveAttribute('title', 'Photo: Muhammad Adrian — CC BY 2.0 via Wikimedia Commons');
     expect(screen.getByRole('heading', { name: 'A Home for Spiritual Growth' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'View Programs' })).toBeInTheDocument();
   });

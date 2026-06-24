@@ -90,11 +90,13 @@ describe('Darul Makmur brand contract', () => {
     const home = readFileSync(new URL('../src/pages/Home.jsx', import.meta.url), 'utf8');
     const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8');
 
-    expect(home).toContain('https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png');
+    expect(home).toContain('https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Masjid_Darul_Makmur_main_facade.jpg/1280px-Masjid_Darul_Makmur_main_facade.jpg');
+    expect(home).toContain('Photo: Muhammad Adrian — CC BY 2.0 via Wikimedia Commons');
     expect(home).not.toMatch(/backgroundImage|linear-gradient|radial-gradient|IslamicStar/);
     expect(css).not.toMatch(/\.dm-home-hero[^}]*background-image/);
     expect(css).not.toMatch(/\.dm-home-hero[^}]*linear-gradient/);
     expect(css).toMatch(/\.dm-home-hero-content\s*{[^}]*width:\s*min\(100%, 620px\);/);
+    expect(css).toMatch(/\.dm-home-hero-image\s*{[^}]*object-position:\s*62%\s+center;/);
     expect(css).toMatch(/@media \(max-width: 1023px\) \{[\s\S]*?\.dm-home-hero\s*{[^}]*grid-template-columns:\s*1fr;[^}]*min-height:\s*0;/);
   });
 
