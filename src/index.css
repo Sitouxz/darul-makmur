@@ -273,6 +273,7 @@ footer button:focus-visible {
   width: 48%;
   height: 64%;
   background: var(--brand-sand);
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
   z-index: 0;
 }
 

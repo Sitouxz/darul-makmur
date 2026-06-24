@@ -84,6 +84,7 @@ describe('Darul Makmur brand contract', () => {
     expect(homePage).toContain('<p className="dm-home-mosque-name">Masjid Darul Makmur</p>');
     expect(indexCss).toMatch(/\.dm-home-hero\s*{[^}]*position:\s*relative;[^}]*isolation:\s*isolate;/);
     expect(indexCss).toMatch(/\.dm-home-hero::after\s*{[^}]*background:\s*var\(--brand-sand\);/);
+    expect(indexCss).toMatch(/\.dm-home-hero::after\s*{[^}]*clip-path:\s*polygon\(14% 0, 100% 0, 100% 100%, 0 100%\);/);
     expect(indexCss).toMatch(/\.dm-home-hero-content\s*{[^}]*align-items:\s*flex-start;[^}]*text-align:\s*left;/);
     expect(indexCss).toMatch(/\.dm-home-hero-image\s*{[^}]*position:\s*absolute;[^}]*width:\s*clamp\(720px, 55vw, 1180px\);/);
     expect(indexCss).toMatch(/\.dm-home-hero-title\s*{[^}]*font-size:\s*clamp/);
