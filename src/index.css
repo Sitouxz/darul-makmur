@@ -265,6 +265,16 @@ footer button:focus-visible {
   overflow: hidden;
 }
 
+.dm-home-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  z-index: 0;
+  pointer-events: none;
+}
+
 .dm-home-hero::after {
   content: '';
   position: absolute;
@@ -280,7 +290,8 @@ footer button:focus-visible {
 .dm-home-hero-content {
   width: min(100%, 620px);
   margin: 0 0 0 clamp(24px, 4vw, 96px);
-  padding-block: clamp(112px, 11vw, 160px);
+  padding-top: clamp(72px, 7vw, 108px);
+  padding-bottom: clamp(112px, 11vw, 160px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -294,7 +305,7 @@ footer button:focus-visible {
   position: absolute;
   right: clamp(-48px, 1vw, 24px);
   bottom: 0;
-  width: clamp(720px, 55vw, 1180px);
+  width: clamp(820px, 64vw, 1340px);
   height: auto;
   min-height: 0;
   margin: 0;
