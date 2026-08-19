@@ -85,13 +85,16 @@ const NAV = [
   { key: 'volunteer', label: 'Volunteer' },
 ];
 
+/* The full nav no longer fits on one row below this width; collapse it to the menu instead. */
+const NAV_COLLAPSE_WIDTH = 1024;
+
 export function DMHeader({ active, onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth < NAV_COLLAPSE_WIDTH);
 
   useEffect(() => {
     const onResize = () => {
-      const mobile = window.innerWidth < 768;
+      const mobile = window.innerWidth < NAV_COLLAPSE_WIDTH;
       setIsMobile(mobile);
       if (!mobile) setMenuOpen(false);
     };
