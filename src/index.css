@@ -338,7 +338,6 @@ footer button:focus-visible {
   line-height: 1.05;
   letter-spacing: -0.03em;
   margin-bottom: var(--space-5);
-  margin-bottom: var(--space-10);
 }
 
 .dm-home-hero-actions,
@@ -1104,4 +1103,182 @@ footer button:focus-visible {
   .dm-service-purpose-grid,
   .dm-service-card-grid--tour { grid-template-columns: 1fr; }
   .dm-service-stream-stage { min-height: 300px; }
+}
+
+/* --- Home: welcome lede + explore-Islam invitation --- */
+.dm-home-hero-lede {
+  max-width: 520px;
+  color: var(--brand-cream);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-relaxed);
+  margin: 0 0 var(--space-10);
+}
+
+.dm-home-invite-intro {
+  align-items: start;
+  margin-bottom: var(--space-12);
+}
+
+.dm-home-invite-intro > div:first-child { margin-bottom: 0; }
+
+.dm-home-invite-lede {
+  color: var(--brand-charcoal);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-relaxed);
+  margin: 0 0 var(--space-6);
+}
+
+.dm-home-invite-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.dm-home-invite-item {
+  border-top: 2px solid var(--brand-yellow);
+  padding-top: var(--space-5);
+}
+
+.dm-home-invite-item h3 {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  margin: 0 0 var(--space-3);
+}
+
+.dm-home-invite-item p {
+  color: var(--brand-charcoal);
+  line-height: var(--leading-relaxed);
+  margin: 0;
+}
+
+/* --- Explore: new-to-Islam route --- */
+.dm-explore-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+.dm-explore-lede {
+  color: var(--brand-charcoal);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-relaxed);
+  margin: 0 0 var(--space-6);
+}
+
+.dm-explore-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.dm-explore-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--brand-cream);
+  border-top: 2px solid var(--brand-teal);
+}
+
+.dm-explore-card > svg { color: var(--brand-teal); }
+
+.dm-explore-card h3 {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  margin: 0;
+}
+
+.dm-explore-card p {
+  color: var(--brand-charcoal);
+  line-height: var(--leading-relaxed);
+  margin: 0 0 auto;
+}
+
+.dm-explore-card button { padding-left: 0; }
+
+.dm-explore-first-visit-grid,
+.dm-explore-questions-grid { align-items: start; }
+
+.dm-explore-first-visit-list {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+}
+
+.dm-explore-first-visit-list > div {
+  border-top: 1px solid rgba(20, 89, 87, 0.32);
+  padding-top: var(--space-4);
+}
+
+.dm-explore-first-visit-list dt {
+  color: var(--brand-teal);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+
+.dm-explore-first-visit-list dd {
+  color: var(--brand-charcoal);
+  line-height: var(--leading-relaxed);
+  margin: 0;
+}
+
+.dm-explore-question-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.dm-explore-question-list li {
+  padding: var(--space-4) var(--space-5);
+  background: var(--brand-cream);
+  border-left: 2px solid var(--brand-yellow);
+  color: var(--brand-teal);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-snug);
+}
+
+.dm-explore-cta { text-align: center; }
+
+.dm-explore-cta .dm-container { max-width: 700px; }
+
+.dm-explore-cta h2 {
+  font-size: clamp(var(--text-3xl), 4vw, var(--text-4xl));
+  margin-bottom: var(--space-5);
+}
+
+.dm-explore-cta p {
+  color: var(--brand-cream);
+  line-height: var(--leading-relaxed);
+  margin: 0 auto var(--space-8);
+}
+
+.dm-explore-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+@media (max-width: 1023px) {
+  .dm-home-invite-grid,
+  .dm-explore-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .dm-home-hero-lede { margin-bottom: var(--space-8); }
+  .dm-home-invite-grid,
+  .dm-explore-card-grid { grid-template-columns: 1fr; }
+  .dm-explore-intro-actions { justify-content: flex-start; }
 }

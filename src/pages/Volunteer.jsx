@@ -54,7 +54,7 @@ export default function Volunteer() {
 
   return (
     <div>
-      <DMPageIntro eyebrow="Volunteer With Us" title="Serve Your Community" lede="The Prophet ﷺ said: 'The best of people are those who bring most benefit to others.' Join us in building a mosque that serves every soul." image="https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png">
+      <DMPageIntro eyebrow="Roll Up Your Sleeves" title="Serve Your Community" lede="The Prophet ﷺ said: 'The best of people are those who bring most benefit to others.' Join us in building a mosque that serves every soul." image="https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png">
         <div className="dm-service-intro-action"><Button variant="white" size="lg" onClick={scrollToForm}>Sign Up to Volunteer</Button></div>
       </DMPageIntro>
 

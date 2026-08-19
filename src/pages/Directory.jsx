@@ -27,9 +27,9 @@ export default function Directory() {
   return (
     <div>
       <DMPageIntro
-        eyebrow="Around the Mosque"
+        eyebrow="Just Around the Corner"
         title="Local Directory"
-        lede="Discover halal eateries and places of interest near Masjid Darul Makmur."
+        lede="Where to eat after Maghrib, where to buy your kurma, and what else is worth knowing within walking distance of the mosque."
         image="https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png"
         bgPosition="center 50%"
       />

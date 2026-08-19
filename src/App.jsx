@@ -5,6 +5,7 @@ import Home from './pages/Home';
 import Programs from './pages/Programs';
 import Booking from './pages/Booking';
 import Directory from './pages/Directory';
+import Explore from './pages/Explore';
 import Ustaz from './pages/Ustaz';
 import Media from './pages/Media';
 import Capacity from './pages/Capacity';
@@ -16,6 +17,7 @@ const ROUTES = [
   { path: '/programs', element: Programs },
   { path: '/booking', element: Booking },
   { path: '/directory', element: Directory },
+  { path: '/explore', element: Explore },
   { path: '/ustaz', element: Ustaz },
   { path: '/media', element: Media },
   { path: '/capacity', element: Capacity },
@@ -28,6 +30,7 @@ const PAGE_TO_PATH = {
   programs: '/programs',
   booking: '/booking',
   directory: '/directory',
+  explore: '/explore',
   ustaz: '/ustaz',
   media: '/media',
   capacity: '/capacity',

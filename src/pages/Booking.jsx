@@ -114,9 +114,9 @@ export default function Booking() {
   return (
     <div>
       <DMPageIntro
-        eyebrow="Spaces for the Community"
+        eyebrow="Our Doors, Your Occasion"
         title="Facility Booking"
-        lede="Our spaces are available for community events, religious gatherings, and educational activities. Book online and we'll confirm within 2 working days."
+        lede="Weddings, tahlil, study circles, community dinners — our halls and classrooms are here to be used. Pick a date online and we’ll confirm within 2 working days."
         image="https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png"
         bgPosition="right 40%"
       />

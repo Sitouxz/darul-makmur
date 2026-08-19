@@ -77,6 +77,7 @@ export function PrayerTimesBar() {
 /* ---- Header ---- */
 const NAV = [
   { key: 'home', label: 'Home' },
+  { key: 'explore', label: 'New Here?' },
   { key: 'programs', label: 'Programs' },
   { key: 'booking', label: 'Facilities' },
   { key: 'directory', label: 'Directory' },
@@ -667,7 +668,7 @@ export function DMFooter({ onNavigate }) {
             <img src="/logo.png" alt="" style={{ width: '100%', height: 58, objectFit: 'contain' }} />
           </div>
           <p style={{ color: 'var(--brand-cream)', fontSize: 'var(--text-sm)', fontWeight: 'var(--weight-regular)', lineHeight: 'var(--leading-relaxed)', marginBottom: 0 }}>
-            Serving the Yishun community and beyond since 1988.
+            A mosque without borders. Open to Yishun and beyond since 1988 &mdash; whoever you are, whatever you believe.
           </p>
         </div>
 
@@ -687,6 +688,7 @@ export function DMFooter({ onNavigate }) {
         <div>
           <div style={{ fontSize: 'var(--text-xs)', fontWeight: 'var(--weight-bold)', letterSpacing: 'var(--tracking-label)', textTransform: 'uppercase', color: 'var(--brand-sand)', marginBottom: 'var(--space-4)' }}>Quick Links</div>
           {[
+            ['New to Islam? Start Here', 'explore'],
             ['Programs & Classes', 'programs'],
             ['Book a Facility', 'booking'],
             ['Halal Directory', 'directory'],

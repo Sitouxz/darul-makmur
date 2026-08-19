@@ -382,3 +382,58 @@ export const MOSQUE_INFO = {
   uen: 'T08SM0001A',
   googleMapsUrl: 'https://maps.google.com/?q=Masjid+Darul+Makmur+Yishun',
 };
+
+export const EXPLORE_INVITATIONS = [
+  {
+    id: 'e1',
+    title: 'Walk in and look around',
+    body: 'The mosque is open to everyone, Muslim or not. No appointment, no dress code beyond modest clothing, no obligation to pray or take part in anything.',
+    action: 'Plan your visit',
+    target: 'media',
+  },
+  {
+    id: 'e2',
+    title: 'Ask anything at all',
+    body: 'No question is too basic and none of them will be judged. Our asatizah answer in plain English, privately, and you can stay anonymous.',
+    action: 'Ask an ustaz',
+    target: 'ustaz',
+  },
+  {
+    id: 'e3',
+    title: 'Meet people walking the same road',
+    body: 'Our New Muslims Support Group meets every Sunday at 3:00 PM. Come once, come every week, or just sit at the back and listen.',
+    action: 'See the programme',
+    target: 'programs',
+  },
+];
+
+export const FIRST_VISIT = [
+  {
+    id: 'v1',
+    label: 'What to wear',
+    body: 'Loose clothing covering shoulders and knees. Women are welcome to bring a headscarf; we also keep spare robes at the entrance if you would rather borrow one.',
+  },
+  {
+    id: 'v2',
+    label: 'Where to go',
+    body: 'Enter from the main gate on Yishun Ave 2. Leave your shoes on the racks by the door. Someone at the reception desk will point you the right way.',
+  },
+  {
+    id: 'v3',
+    label: 'When to come',
+    body: 'Any time outside the five daily prayers is quietest. Friday around 12:15 PM is the busiest and the most alive, if you want to see the community at full strength.',
+  },
+  {
+    id: 'v4',
+    label: 'What is expected of you',
+    body: 'Nothing. You are welcome to watch, sit, ask questions, or leave whenever you like. Nobody will ask you to convert or to explain yourself.',
+  },
+];
+
+export const EXPLORE_QUESTIONS = [
+  'Can non-Muslims enter the mosque?',
+  'What actually happens during a prayer?',
+  'How do I start learning to read the Quran?',
+  'What does becoming Muslim involve?',
+  'Can I bring my family or my children along?',
+];

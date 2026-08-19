@@ -48,7 +48,7 @@ export default function Donate() {
 
   if (submitted) return (
     <div>
-      <DMPageIntro eyebrow="Thank You" title="JazakAllahu Khairan" lede="Your donation has been received. May Allah accept your generosity." image="https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png" bgPosition="center 35%" />
+      <DMPageIntro eyebrow="Thank You" title="JazakAllahu Khairan" lede="Your donation is received, and it goes to work this week. May Allah accept it from you and multiply it." image="https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png" bgPosition="center 35%" />
       <section className="dm-section dm-service-page"><div className="dm-container dm-service-narrow"><div className="dm-service-confirmation dm-service-panel">
         <CheckCircle size={48} /><h3>Donation Recorded</h3>
         <p>A receipt has been sent to <strong>{form.email}</strong>. Your contribution of <strong>${finalAmount}</strong> to {selectedPurpose?.label} is recorded.</p>
@@ -59,7 +59,7 @@ export default function Donate() {
 
   return (
     <div>
-      <DMPageIntro eyebrow="Give Generously" title="Donate to Darul Makmur" lede="Your contributions keep our mosque thriving and our community supported. Every donation, large or small, is deeply appreciated." image="https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png" bgPosition="right 30%" />
+      <DMPageIntro eyebrow="Sadaqah Jariyah" title="Donate to Darul Makmur" lede="The lights, the classes, the meals, the roof — all of it runs on this community. Whatever you can give goes straight back into it." image="https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png" bgPosition="right 30%" />
       <section className="dm-section dm-service-page">
         <div className="dm-container">
           <div className="dm-service-donate-layout">

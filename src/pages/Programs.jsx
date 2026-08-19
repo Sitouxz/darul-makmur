@@ -98,9 +98,9 @@ export default function Programs() {
   return (
     <div>
       <DMPageIntro
-        eyebrow="Learning & Community"
+        eyebrow="Learn Together"
         title="Programs & Classes"
-        lede="Join our religious classes, community workshops, and youth programmes. Something for every member of the family."
+        lede="Quran from scratch, Arabic on Friday nights, futsal for the teenagers, and a room full of parents comparing notes. Pick one and turn up — no experience needed."
         image="https://darulmakmur.sg/wp-content/uploads/2026/03/Website-Banner.png"
         bgPosition="right center"
       />

@@ -8,6 +8,7 @@ const routes = [
   ['/programs', 'Programs & Classes'],
   ['/booking', 'Facility Booking'],
   ['/directory', 'Local Directory'],
+  ['/explore', 'Curious About Islam?'],
   ['/ustaz', 'Ask an Ustaz'],
   ['/media', 'Watch & Visit'],
   ['/capacity', 'Mosque Capacity'],
@@ -42,6 +43,24 @@ describe('app routes', () => {
     renderAt(path);
 
     expect(screen.getByRole('heading', { level: 1, name: heading })).toBeInTheDocument();
+  });
+
+  it('routes the home explore-Islam invitation to the New Here page', () => {
+    renderAt('/');
+
+    const invite = document.querySelector('.dm-home-invite');
+    expect(invite).toBeInTheDocument();
+    fireEvent.click(within(invite).getByRole('button', { name: /Start Here/i }));
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Curious About Islam?' })).toBeInTheDocument();
+  });
+
+  it('offers the New Here entry point in the header navigation', () => {
+    renderAt('/');
+
+    fireEvent.click(screen.getByRole('button', { name: 'New Here?' }));
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Curious About Islam?' })).toBeInTheDocument();
   });
 
   it('navigates from the home capacity strip to Mosque Capacity', () => {
